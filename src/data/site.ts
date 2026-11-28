@@ -60,24 +60,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'Smart SAR',
-    year: '2026',
-    role: '',
-    summary:
-      'Built an explainable ML and LLM pipeline for financial fraud detection on complex transactional datasets, enforcing data quality standards for compliance stakeholders and cutting investigative time by 60%.',
-    stack: ['Python', 'XGBoost', 'SHAP', 'Streamlit', 'LLMs'],
-    link: 'https://github.com/Paritosh25102000/Smart-SAR',
-  },
-  {
-    title: 'Admissions AI Agent',
-    year: '',
-    role: '',
-    summary:
-      'Architected a GenAI agent (Microsoft Copilot + LangChain, RAG, 90% accuracy) with MCP on Azure. Built under contract for [Babson](https://www.babson.edu/); code confidential.',
-    stack: ['Microsoft Copilot', 'LangChain', 'RAG', 'MCP', 'Azure'],
-    link: '',
-  },
-  {
     title: 'Hospital Readmission Context Board',
     year: '2026',
     role: '',
@@ -96,6 +78,24 @@ export const projects: Project[] = [
     stack: ['DuckDB', 'Streamlit', 'Python'],
     link: 'https://climate-health-explorer.streamlit.app/',
     repo: 'https://github.com/Paritosh25102000/climate-health-explorer',
+  },
+  {
+    title: 'Smart SAR',
+    year: '2026',
+    role: '',
+    summary:
+      'Built an explainable ML and LLM pipeline for financial fraud detection on complex transactional datasets, enforcing data quality standards for compliance stakeholders and cutting investigative time by 60%.',
+    stack: ['Python', 'XGBoost', 'SHAP', 'Streamlit', 'LLMs'],
+    link: 'https://github.com/Paritosh25102000/Smart-SAR',
+  },
+  {
+    title: 'Admissions AI Agent',
+    year: '',
+    role: '',
+    summary:
+      'Architected a GenAI agent (Microsoft Copilot + LangChain, RAG, 90% accuracy) with MCP on Azure. Built under contract for [Babson](https://www.babson.edu/); code confidential.',
+    stack: ['Microsoft Copilot', 'LangChain', 'RAG', 'MCP', 'Azure'],
+    link: '',
   },
 ];
 
@@ -120,7 +120,7 @@ export const experience = [
     role: 'AI Innovation Fellow',
     org: 'C. Dean Metropoulos Institute, Babson College',
     url: 'https://www.babson.edu/c-dean-metropoulos-institute-for-technology-and-entrepreneurship/',
-    when: 'Feb 2026 - present',
+    when: 'Feb 2026 - Sep 2026',
     place: 'Boston, MA',
     note: 'Benchmarked 15+ agents and implemented MCP on Microsoft Copilot and Azure, lifting policy-query retrieval accuracy by 34% and cutting policy-resolution time by 22%.',
   },
