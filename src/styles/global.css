@@ -55,6 +55,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .d, .index { display: none; }
 .theme { font: inherit; font-family: var(--sans); font-size: .875rem; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .theme:hover { color: var(--accent); }
+.theme { display: inline-flex; padding: .25rem; margin: -.25rem; }
+.theme svg { display: block; }
+.theme .moon, :root[data-theme='light'] .theme .sun { display: none; }
+:root[data-theme='light'] .theme .moon { display: block; }
 
 /* hero */
 .hero { padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 7vw, 5rem); }

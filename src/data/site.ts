@@ -28,7 +28,7 @@ export const hero = {
       lede: 'Applied AI and analytics.',
       text: [
         'I’m an AI Marketing Intern at [Resurety](https://resurety.com), a climate tech company in Boston, and this summer I was an AI fellow at [Technology Innovation Studio](https://tins.world) (TINS), advising early-stage founders. Before that I consulted for European firms on India entry and held founder’s office roles at MedTech startups. I’ve also researched AI maturity models with [Professor Nada Hashmi](https://nadahashmi.com) and built agentic RAG through the AI innovation fellowship at the [C. Dean Metropoulos Institute](https://www.babson.edu/c-dean-metropoulos-institute-for-technology-and-entrepreneurship/).',
-        'I write [Unsupervised](/writing), a bi-weekly newsletter on practical AI. [What I’ve built](#work) is below, and here’s my [resume](' + contact.resume + ').',
+        'I write [Unsupervised](/writing), a bi-weekly newsletter on practical AI. [What I’ve built](#projects) is below, and here’s my [resume](' + contact.resume + ').',
       ],
     },
     {
@@ -42,7 +42,7 @@ export const hero = {
       label: 'Founders',
       lede: 'I like working close to the problem, with early-stage teams.',
       text: [
-        'I’ve worked in a founder’s office at [Maker’s Nest](https://www.makersnests.com/), built portfolio-monitoring and investor-memo agents at [Technology Innovation Studio](https://tins.world) (TINS), and automated content and outbound prospecting with n8n and Clay at [Resurety](https://resurety.com). Have a look at the [work](#work), or [email me](mailto:' + contact.email + ').',
+        'I’ve worked in a founder’s office at [Maker’s Nest](https://www.makersnests.com/), built portfolio-monitoring and investor-memo agents at [Technology Innovation Studio](https://tins.world) (TINS), and automated content and outbound prospecting with n8n and Clay at [Resurety](https://resurety.com). Have a look at the [projects](#projects), or [email me](mailto:' + contact.email + ').',
       ],
     },
   ],

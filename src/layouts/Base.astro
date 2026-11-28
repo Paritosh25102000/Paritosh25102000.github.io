@@ -10,7 +10,7 @@ import { site, contact, isPlaceholder } from '../data/site';
 
 interface Props { title?: string; description?: string; index?: boolean }
 const { title = site.title, description = site.description, index = false } = Astro.props;
-const sections = ['Work', 'Experience', 'Tools', 'Writing', 'Education', 'Contact'];
+const sections = ['Projects', 'Experience', 'Tools', 'Writing', 'Education', 'Contact'];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
@@ -49,13 +49,16 @@ const year = new Date().getFullYear();
       <a class="wordmark" href={u('/')}>{site.name}</a>
       <nav aria-label="Primary">
         <ul>
-          <li class="m"><a href={u('/#work')}>Work</a></li>
+          <li class="m"><a href={u('/#projects')}>Projects</a></li>
           <li class="m"><a href={u('/#experience')}>Experience</a></li>
           <li class="m"><a href={u('/writing')} aria-current={onWriting ? 'page' : undefined}>Writing</a></li>
           <li class="m"><a href={u('/#contact')}>Contact</a></li>
           <li class="d"><a href={u(contact.resume)}>Resume</a></li>
           <li class="d"><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-          <li><button type="button" class="theme">Light</button></li>
+          <li><button type="button" class="theme" aria-label="Switch to light mode" title="Switch to light mode">
+            <svg class="sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button></li>
         </ul>
       </nav>
     </header>
@@ -72,7 +75,11 @@ const year = new Date().getFullYear();
     <script>
       const root = document.documentElement;
       const tb = document.querySelector<HTMLButtonElement>('.theme')!;
-      const sync = () => (tb.textContent = root.dataset.theme === 'light' ? 'Dark' : 'Light');
+      const sync = () => {
+        const label = root.dataset.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+        tb.setAttribute('aria-label', label);
+        tb.title = label;
+      };
       sync();
       tb.addEventListener('click', () => {
         const light = root.dataset.theme !== 'light';
