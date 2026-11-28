@@ -55,6 +55,7 @@ export type Project = {
   summary: string;
   stack: string[];
   link: string;
+  repo?: string;
 };
 
 export const projects: Project[] = [
@@ -68,15 +69,6 @@ export const projects: Project[] = [
     link: 'https://github.com/Paritosh25102000/Smart-SAR',
   },
   {
-    title: 'Scout Agent',
-    year: '',
-    role: '',
-    summary:
-      'Designed an LLM agent automating research synthesis, monitoring, and insight extraction from unstructured sources.',
-    stack: ['LLM'],
-    link: '',
-  },
-  {
     title: 'Admissions AI Agent',
     year: '',
     role: '',
@@ -84,6 +76,26 @@ export const projects: Project[] = [
       'Architected a GenAI agent (Microsoft Copilot + LangChain, RAG, 90% accuracy) with MCP on Azure. Built under contract for [Babson](https://www.babson.edu/); code confidential.',
     stack: ['Microsoft Copilot', 'LangChain', 'RAG', 'MCP', 'Azure'],
     link: '',
+  },
+  {
+    title: 'Hospital Readmission Context Board',
+    year: '2026',
+    role: '',
+    summary:
+      'Built a hospital operations board on CMS Hospital Readmissions Reduction Program (HRRP) and CDC Social Vulnerability Index (SVI) data. It flags sites with 30-day readmission performance worse than expected and shows the county community context they sit in. Ask the data uses a guarded NL-to-SQL layer; the public site answers built-in questions only.',
+    stack: ['DuckDB', 'Streamlit', 'Python'],
+    link: 'https://readmission-board.streamlit.app/',
+    repo: 'https://github.com/Paritosh25102000/readmission-board',
+  },
+  {
+    title: 'County Climate-Health Explorer',
+    year: '2026',
+    role: '',
+    summary:
+      'Built a county-level explorer of EPA AQI, NOAA heat, and CDC PLACES asthma and COPD prevalence for Massachusetts, 2018-2024. Ask the data uses a guarded NL-to-SQL layer; the public site answers built-in questions only.',
+    stack: ['DuckDB', 'Streamlit', 'Python'],
+    link: 'https://climate-health-explorer.streamlit.app/',
+    repo: 'https://github.com/Paritosh25102000/climate-health-explorer',
   },
 ];
 
