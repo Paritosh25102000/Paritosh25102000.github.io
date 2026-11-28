@@ -27,10 +27,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <span class="rownum" aria-hidden="true">{pad(i + 1)}</span>
             <div class="rowbody">
               <h3>{p.title}</h3>
-              <p class="meta">{p.role} · {p.year}</p>
+              {[p.role, p.year].some(Boolean) && <p class="meta">{[p.role, p.year].filter(Boolean).join(' · ')}</p>}
               <p class="summary">{p.summary}</p>
               <p class="tags">{p.stack.join(' · ')}</p>
-              <p class="more"><Ref href={p.link} label="View project" /></p>
+              {p.link && <p class="more"><Ref href={p.link} label="View project" /></p>}
             </div>
           </li>
         ))}
@@ -110,7 +110,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <p class="display">Open to conversations about AI solutions, analytics and early-stage teams.</p>
         <dl class="ledger contact">
           <div class="entry"><dt class="when">Email</dt><dd><Ref href={contact.email} mailto /></dd></div>
-          <div class="entry"><dt class="when">LinkedIn</dt><dd><Ref href={contact.linkedin} /></dd></div>
+          <div class="entry"><dt class="when">LinkedIn</dt><dd><Ref href={contact.linkedin} label="linkedin.com/in/paritoshraikar" /></dd></div>
           <div class="entry"><dt class="when">Résumé</dt><dd><Ref href={contact.resume} label="Download PDF" /></dd></div>
         </dl>
       </div>

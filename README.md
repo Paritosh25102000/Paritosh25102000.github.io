@@ -13,15 +13,11 @@ npm run preview   # serves the built site
 
 Defaults match the intended target, a root user-site repo `Paritosh25102000.github.io`: `SITE_URL=https://paritosh25102000.github.io` and `BASE_PATH=/`. (GitHub Pages hostnames are lowercase.) To preview as a project repo locally: `BASE_PATH=/my-repo npm run dev`.
 
-## Filling in placeholders
+## Editing content
 
-All content lives in **`src/data/site.ts`**. Anything in `[square brackets]` is a placeholder and renders visibly (dashed, monospace) on the site. Find them all with:
+All content lives in **`src/data/site.ts`**. Optional project fields (`year`, `role`, `link`) are hidden when left empty. Anything left in `[square brackets]` would render visibly as a placeholder.
 
-```bash
-grep -n "TODO:" src/data/site.ts
-```
-
-Also: add `public/og.png` (1200×630) and set `ogImage` in `site.ts`; put your résumé in `public/resume.pdf` and set `contact.resume` to `'/resume.pdf'`.
+To add a social-share image, put a 1200×630 `public/og.png` in place and set `ogImage` to `'/og.png'` in `site.ts` (empty omits it). The résumé lives at `public/Paritosh-Raikar-Resume.pdf`.
 
 ## Deploying to GitHub Pages
 
