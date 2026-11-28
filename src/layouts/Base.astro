@@ -1,0 +1,66 @@
+---
+import '@fontsource/newsreader/400.css';
+import '@fontsource/newsreader/400-italic.css';
+import '@fontsource/newsreader/500.css';
+import '@fontsource/inter-tight/400.css';
+import '@fontsource/inter-tight/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/global.css';
+import { site, contact, isPlaceholder } from '../data/site';
+
+interface Props { title?: string; description?: string }
+const { title = site.title, description = site.description } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}${p}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = site.ogImage ? new URL(u(site.ogImage), Astro.site).href : '';
+const path = Astro.url.pathname.replace(/\/$/, '');
+const onWriting = path.endsWith('/writing');
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+    <link rel="sitemap" href={u('/sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {og && <meta property="og:image" content={og} />}
+    <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {og && <meta name="twitter:image" content={og} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead wrap">
+      <a class="wordmark" href={u('/')}>{site.name}</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href={u('/#work')}>Work</a></li>
+          <li><a href={u('/#experience')}>Experience</a></li>
+          <li><a href={u('/writing')} aria-current={onWriting ? 'page' : undefined}>Writing</a></li>
+          <li><a href={u('/#contact')}>Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="wrap colophon">
+      <div class="grid">
+        <p class="small c-1-6">© {year} {site.name}. {site.location}.</p>
+        <p class="small c-7-12">Set in Newsreader, Inter Tight and JetBrains Mono. Built with Astro.</p>
+      </div>
+    </footer>
+  </body>
+</html>

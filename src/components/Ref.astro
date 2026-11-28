@@ -1,0 +1,15 @@
+---
+import { isPlaceholder } from '../data/site';
+interface Props { href: string; label?: string; mailto?: boolean; external?: boolean }
+const { href, label, mailto = false, external = true } = Astro.props;
+const placeholder = isPlaceholder(href);
+const target = mailto ? `mailto:${href}` : href;
+// Root-relative paths (e.g. /resume.pdf) get the site base prepended
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const finalHref = !mailto && href.startsWith('/') ? base + href : target;
+---
+{placeholder ? (
+  <span class="ph" title="Placeholder — fill in src/data/site.ts">{href}</span>
+) : (
+  <a href={finalHref} {...(external && !mailto ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{label ?? href}</a>
+)}
