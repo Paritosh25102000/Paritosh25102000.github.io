@@ -4,12 +4,20 @@ import Ref from '../components/Ref.astro';
 import { site, hero, projects, experience, tools, education, newsletter, contact } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const md = (s: string) =>
-  s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, h) => `<a href="${h.startsWith('/') ? base + h : h}">${t}</a>`);
+  s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, h) => `<a href="${h.startsWith('/') ? base + h : h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${t}</a>`);
 ---
 <Base index>
   <section class="wrap hero" aria-labelledby="hero-title">
-    <p class="label">{site.location}</p>
-    <h1 id="hero-title">{site.name}</h1>
+    <div class="hero-head">
+      <div>
+        <p class="label">{site.location}</p>
+        <h1 id="hero-title">{site.name}</h1>
+      </div>
+      <picture>
+        <source srcset={`${base}/portrait.webp`} type="image/webp" />
+        <img class="portrait" src={`${base}/portrait.jpg`} width="520" height="520" alt="Portrait of Paritosh Raikar" />
+      </picture>
+    </div>
     <div class="aud" role="group" aria-label="Intro for" hidden>
       {hero.variants.map((v, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}</button>)}
     </div>
@@ -18,7 +26,6 @@ const md = (s: string) =>
         <div class="prose var" hidden={i > 0}><p class="lede">{v.lede}</p>{v.text.map((p) => <p set:html={md(p)} />)}</div>
       ))}
     </div>
-    <p class="label avail"><span class="dot" aria-hidden="true"></span>{hero.availability}</p>
   </section>
 
   <section id="work" class="wrap section" aria-labelledby="work-h">
@@ -28,7 +35,7 @@ const md = (s: string) =>
         <li class="entry">
           <h3>{p.link ? <Ref href={p.link} label={p.title} /> : p.title}</h3>
           <p class="meta">{[p.role, p.year, p.stack.join(', ')].filter(Boolean).join(' · ')}</p>
-          <p class="note">{p.summary}</p>
+          <p class="note" set:html={md(p.summary)} />
         </li>
       ))}
     </ol>
@@ -39,10 +46,10 @@ const md = (s: string) =>
     <ul class="entries">
       {experience.map((e) => (
         <li class="entry">
-          <p class="org">{e.org}</p>
+          <p class="org">{e.url ? <Ref href={e.url} label={e.org} /> : e.org}</p>
           <h3>{e.role}</h3>
           <p class="meta">{e.when} · {e.place}</p>
-          <p class="note">{e.note}</p>
+          <p class="note" set:html={md(e.note)} />
         </li>
       ))}
     </ul>
@@ -82,7 +89,7 @@ const md = (s: string) =>
           <p class="when">{e.when}</p>
           <div>
             <h3>{e.degree}</h3>
-            <p class="org">{e.school}</p>
+            <p class="org">{e.url ? <Ref href={e.url} label={e.school} /> : e.school}</p>
           </div>
         </li>
       ))}
@@ -90,14 +97,12 @@ const md = (s: string) =>
   </section>
 
   <section id="contact" class="wrap section" aria-labelledby="c-h">
-    <h2 id="c-h" class="label sh">Contact</h2>
-    <p class="display">Open to conversations about AI solutions, analytics and early-stage teams.</p>
-    <dl class="ledger contact">
+    <h2 id="c-h" class="display">Say hello</h2>
+        <dl class="ledger contact">
       <div class="entry"><dt class="when">Email</dt><dd class="prose"><p><Ref href={contact.email} mailto /></p></dd></div>
       <div class="entry"><dt class="when">LinkedIn</dt><dd class="prose"><p><Ref href={contact.linkedin} label="linkedin.com/in/paritoshraikar" /></p></dd></div>
       <div class="entry"><dt class="when">Resume</dt><dd class="prose"><p><Ref href={contact.resume} label="Download PDF" /></p></dd></div>
     </dl>
-    <p class="sign">with excitement,<br />Tosh</p>
   </section>
 </Base>
 

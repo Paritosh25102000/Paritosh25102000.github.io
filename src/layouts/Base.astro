@@ -27,8 +27,8 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#16140f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#161310" />
+    <script is:inline>try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
     <link rel="sitemap" href={u('/sitemap-index.xml')} />
@@ -55,6 +55,7 @@ const year = new Date().getFullYear();
           <li class="m"><a href={u('/#contact')}>Contact</a></li>
           <li class="d"><a href={u(contact.resume)}>Resume</a></li>
           <li class="d"><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><button type="button" class="theme">Light</button></li>
         </ul>
       </nav>
     </header>
@@ -68,5 +69,17 @@ const year = new Date().getFullYear();
       <p>© {year} {site.name}. {site.location}.</p>
       <p>Set in Newsreader, Inter Tight and JetBrains Mono. Built with Astro.</p>
     </footer>
+    <script>
+      const root = document.documentElement;
+      const tb = document.querySelector<HTMLButtonElement>('.theme')!;
+      const sync = () => (tb.textContent = root.dataset.theme === 'light' ? 'Dark' : 'Light');
+      sync();
+      tb.addEventListener('click', () => {
+        const light = root.dataset.theme !== 'light';
+        if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+        try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch {}
+        sync();
+      });
+    </script>
   </body>
 </html>

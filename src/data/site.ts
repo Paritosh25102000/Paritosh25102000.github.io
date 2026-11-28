@@ -10,9 +10,8 @@ export const site = {
   location: 'Boston, MA',
   title: 'Paritosh Raikar — AI solutions analyst',
   description:
-    'Paritosh Raikar is a graduate student in Business Analytics at Babson College, based in Boston, exploring full-time roles in applied AI and analytics (AI solutions analyst, data analyst, business analyst, founder’s office) at early-stage teams. Available January 2027.',
-  // Optional: add a 1200x630 image at public/og.png and set this to '/og.png'
-  ogImage: '',
+    'Paritosh Raikar works in applied AI and analytics. Based in Boston, finishing an MS in Business Analytics at Babson College, and writing Unsupervised, a bi-weekly newsletter on practical AI.',
+  ogImage: '/og.png',
 };
 
 export const contact = {
@@ -26,28 +25,27 @@ export const hero = {
   variants: [
     {
       label: 'Anyone',
-      lede: 'Finishing my master’s in business analytics, and looking for applied AI and analytics roles from January 2027.',
+      lede: 'Applied AI and analytics, from Boston.',
       text: [
-        'I’m an AI Marketing Intern at Resurety, and this summer I worked with Suman Lal as an AI fellow, advising early-stage founders. Before that I consulted for European firms on India entry and held founder’s office roles at MedTech startups. I’ve also researched AI maturity models with Professor Nada Hashmi and built agentic RAG through the Babson fellowship.',
-        'I write [Unsupervised](/writing), a bi-weekly newsletter on practical AI, and [what I’ve built](#work) is below. If your team is growing, or you know one that is, here’s my [resume](' + contact.resume + ') and I’d love to talk.',
+        'I’m an AI Marketing Intern at [Resurety](https://resurety.com), a climate tech company in Boston, and this summer I was an AI fellow at [Technology Innovation Studio](https://tins.world) (TINS), advising early-stage founders. Before that I consulted for European firms on India entry and held founder’s office roles at MedTech startups. I’ve also researched AI maturity models with [Professor Nada Hashmi](https://nadahashmi.com) and built agentic RAG through the AI innovation fellowship at the [C. Dean Metropoulos Institute](https://www.babson.edu/c-dean-metropoulos-institute-for-technology-and-entrepreneurship/).',
+        'I write [Unsupervised](/writing), a bi-weekly newsletter on practical AI. [What I’ve built](#work) is below, and here’s my [resume](' + contact.resume + ').',
       ],
     },
     {
       label: 'Recruiters',
-      lede: 'Open to full-time AI and analytics roles from January 2027, no sponsorship needed.',
+      lede: 'Open to roles in applied AI and analytics.',
       text: [
-        'I’m looking for full-time roles in applied AI and analytics: AI solutions analyst first, and also data analyst, business analyst and founder’s office. I’m in Boston, finishing my MS in Business Analytics at Babson College in December, and I can start in January 2027. I’m on STEM OPT (3 years), so no sponsorship is required currently. Here’s my [resume](' + contact.resume + '), or [email me](mailto:' + contact.email + ').',
+        'I work in applied AI and analytics — AI solutions analyst first, and also data analyst, business analyst and founder’s office. I’m in Boston, finishing an MS in Business Analytics at [Babson College](https://www.babson.edu/). Here’s my [resume](' + contact.resume + '), or [email me](mailto:' + contact.email + ').',
       ],
     },
     {
       label: 'Founders',
-      lede: 'Early-stage teams are where I want to be.',
+      lede: 'I like working close to the problem, with early-stage teams.',
       text: [
-        'Early-stage teams are where I want to be. I’ve worked in a founder’s office (Maker’s Nest), built portfolio-monitoring and investor-memo agents at an AI venture studio (Technology Innovation Studio), and automated content and outbound prospecting with n8n and Clay at Resurety. Have a look at the [work](#work), or [email me](mailto:' + contact.email + ').',
+        'I’ve worked in a founder’s office at [Maker’s Nest](https://www.makersnests.com/), built portfolio-monitoring and investor-memo agents at [Technology Innovation Studio](https://tins.world) (TINS), and automated content and outbound prospecting with n8n and Clay at [Resurety](https://resurety.com). Have a look at the [work](#work), or [email me](mailto:' + contact.email + ').',
       ],
     },
   ],
-  availability: 'Available Jan 2027',
 };
 
 export type Project = {
@@ -83,7 +81,7 @@ export const projects: Project[] = [
     year: '',
     role: '',
     summary:
-      'Architected a GenAI agent (Microsoft Copilot + LangChain, RAG, 90% accuracy) with MCP on Azure. Built under contract for Babson; code confidential.',
+      'Architected a GenAI agent (Microsoft Copilot + LangChain, RAG, 90% accuracy) with MCP on Azure. Built under contract for [Babson](https://www.babson.edu/); code confidential.',
     stack: ['Microsoft Copilot', 'LangChain', 'RAG', 'MCP', 'Azure'],
     link: '',
   },
@@ -93,6 +91,7 @@ export const experience = [
   {
     role: 'AI Marketing Intern',
     org: 'Resurety',
+    url: 'https://resurety.com',
     when: 'Sep 2026 – present',
     place: 'Boston, MA',
     note: 'Built a 3-agent n8n workflow automating weekly content for three clean energy verticals, and automated outbound prospecting in Clay.',
@@ -100,6 +99,7 @@ export const experience = [
   {
     role: 'AI Fellow',
     org: 'Technology Innovation Studio (TINS)',
+    url: 'https://tins.world',
     when: 'May 2026 – Aug 2026',
     place: 'Cambridge, MA',
     note: 'Assessed data quality, lineage, and architectural readiness across 8+ early-stage AI products, informing 6 investment decisions.',
@@ -107,6 +107,7 @@ export const experience = [
   {
     role: 'AI Innovation Fellow',
     org: 'C. Dean Metropoulos Institute, Babson College',
+    url: 'https://www.babson.edu/c-dean-metropoulos-institute-for-technology-and-entrepreneurship/',
     when: 'Feb 2026 – present',
     place: 'Boston, MA',
     note: 'Benchmarked 15+ agents and implemented MCP on Microsoft Copilot and Azure, lifting policy-query retrieval accuracy by 34% and cutting policy-resolution time by 22%.',
@@ -114,13 +115,15 @@ export const experience = [
   {
     role: 'Research Assistant (On-Campus)',
     org: 'Babson College',
+    url: 'https://www.babson.edu/',
     when: 'Jan 2026 – May 2026',
     place: 'Boston, MA',
-    note: 'Researched GenAI, collective intelligence, and workforce readiness under Prof. Nada Hashmi.',
+    note: 'Researched GenAI, collective intelligence, and workforce readiness under [Prof. Nada Hashmi](https://nadahashmi.com).',
   },
   {
     role: 'Consultant',
     org: 'SpicyRocket',
+    url: 'https://spicyrocket.in/',
     when: 'Jun 2024 – Aug 2025',
     place: 'Remote',
     note: 'Built data models, market-sizing, and self-service analytics for European clients entering India, work that contributed to 18% market share capture in a target market.',
@@ -128,6 +131,7 @@ export const experience = [
   {
     role: 'Founder’s Office Associate',
     org: 'Maker’s Nest',
+    url: 'https://www.makersnests.com/',
     when: 'Jun 2023 – May 2024',
     place: 'Remote',
     note: 'Optimized product roadmaps for four medical devices and improved customer engagement by 34% through funnel analysis and AI-driven GTM work.',
@@ -135,6 +139,7 @@ export const experience = [
   {
     role: 'Intern Data Scientist',
     org: 'IHX',
+    url: 'https://www.ihx.in/',
     when: 'Jan 2023 – May 2023',
     place: 'Remote',
     note: 'Re-engineered a healthcare claims data pipeline, cutting processing time by 20%, and built Power BI and Tableau dashboards on claims KPIs.',
@@ -149,9 +154,9 @@ export const tools = [
 ];
 
 export const education = [
-  { degree: 'MS, Business Analytics', school: 'Babson College', when: 'Aug 2025 – Dec 2026' },
-  { degree: 'MS, Data Science', school: 'Christ University', when: 'Aug 2021 – May 2023' },
-  { degree: 'BS, Statistics', school: 'Fergusson College, India', when: 'Jun 2018 – May 2021' },
+  { degree: 'MS, Business Analytics', school: 'Babson College', url: 'https://www.babson.edu/', when: 'Aug 2025 – Dec 2026' },
+  { degree: 'MS, Data Science', school: 'Christ University', url: 'https://www.christuniversity.in/', when: 'Aug 2021 – May 2023' },
+  { degree: 'BS, Statistics', school: 'Fergusson College, India', url: 'https://www.fergusson.edu/', when: 'Jun 2018 – May 2021' },
 ];
 
 export const newsletter = {
