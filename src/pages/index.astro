@@ -8,16 +8,8 @@ const md = (s: string) =>
 ---
 <Base index>
   <section class="wrap hero" aria-labelledby="hero-title">
-    <div class="hero-head">
-      <div>
-        <p class="label">{site.location}</p>
-        <h1 id="hero-title">{site.name}</h1>
-      </div>
-      <picture>
-        <source srcset={`${base}/portrait.webp`} type="image/webp" />
-        <img class="portrait" src={`${base}/portrait.jpg`} width="520" height="520" alt="Portrait of Paritosh Raikar" />
-      </picture>
-    </div>
+    <p class="label">{site.location}</p>
+    <h1 id="hero-title">{site.name}</h1>
     <div class="aud" role="group" aria-label="Intro for" hidden>
       {hero.variants.map((v, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}</button>)}
     </div>
