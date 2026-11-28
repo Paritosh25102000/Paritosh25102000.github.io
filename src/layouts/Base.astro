@@ -8,8 +8,9 @@ import '@fontsource/jetbrains-mono/400.css';
 import '../styles/global.css';
 import { site, contact, isPlaceholder } from '../data/site';
 
-interface Props { title?: string; description?: string }
-const { title = site.title, description = site.description } = Astro.props;
+interface Props { title?: string; description?: string; index?: boolean }
+const { title = site.title, description = site.description, index = false } = Astro.props;
+const sections = ['Work', 'Experience', 'Tools', 'Writing', 'Education', 'Contact'];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
@@ -42,25 +43,30 @@ const year = new Date().getFullYear();
     <meta name="twitter:description" content={description} />
     {og && <meta name="twitter:image" content={og} />}
   </head>
-  <body>
+  <body class:list={{ indexed: index }}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead wrap">
       <a class="wordmark" href={u('/')}>{site.name}</a>
       <nav aria-label="Primary">
         <ul>
-          <li><a href={u('/#work')}>Work</a></li>
-          <li><a href={u('/#experience')}>Experience</a></li>
-          <li><a href={u('/writing')} aria-current={onWriting ? 'page' : undefined}>Writing</a></li>
-          <li><a href={u('/#contact')}>Contact</a></li>
+          <li class="m"><a href={u('/#work')}>Work</a></li>
+          <li class="m"><a href={u('/#experience')}>Experience</a></li>
+          <li class="m"><a href={u('/writing')} aria-current={onWriting ? 'page' : undefined}>Writing</a></li>
+          <li class="m"><a href={u('/#contact')}>Contact</a></li>
+          <li class="d"><a href={u(contact.resume)}>Resume</a></li>
+          <li class="d"><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
         </ul>
       </nav>
     </header>
+    {index && (
+      <nav class="index" aria-label="Sections">
+        <ul>{sections.map((n) => <li><a href={u(`/#${n.toLowerCase()}`)}>{n}</a></li>)}</ul>
+      </nav>
+    )}
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="wrap colophon">
-      <div class="grid">
-        <p class="small c-1-6">© {year} {site.name}. {site.location}.</p>
-        <p class="small c-7-12">Set in Newsreader, Inter Tight and JetBrains Mono. Built with Astro.</p>
-      </div>
+      <p>© {year} {site.name}. {site.location}.</p>
+      <p>Set in Newsreader, Inter Tight and JetBrains Mono. Built with Astro.</p>
     </footer>
   </body>
 </html>

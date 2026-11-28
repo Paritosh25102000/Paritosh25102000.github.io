@@ -1,6 +1,6 @@
 # Paritosh Raikar — portfolio
 
-Static site built with [Astro](https://astro.build). Self-hosted fonts (Newsreader, Inter Tight, JetBrains Mono via `@fontsource`), no external requests, no client JavaScript.
+Static site built with [Astro](https://astro.build). Self-hosted fonts (Newsreader, Inter Tight, JetBrains Mono via `@fontsource`), no external requests, a few lines of vanilla JS for the audience switcher and section index.
 
 ## Local development
 
@@ -49,8 +49,8 @@ Use any other repo name, e.g. `portfolio`. The workflow detects this and sets `B
 
 ```
 src/data/site.ts        all copy, links, placeholders
-src/pages/index.astro   single-page home
-src/pages/writing.astro newsletter editions
+src/pages/index.astro   single-page home (audience switcher, section index)
+src/pages/writing.astro newsletter editions (bare title + date list)
 src/pages/404.astro
 src/layouts/Base.astro  head/meta/OG, header, footer
 src/styles/global.css   12-column grid, type, palette
