@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const finalHref = !mailto && href.startsWith('/') ? base + href : target;
 ---
 {placeholder ? (
-  <span class="ph" title="Placeholder — fill in src/data/site.ts">{href}</span>
+  <span class="ph" title="Placeholder: fill in src/data/site.ts">{href}</span>
 ) : (
   <a href={finalHref} {...(external && !mailto ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{label ?? href}</a>
 )}

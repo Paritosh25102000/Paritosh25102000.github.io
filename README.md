@@ -1,4 +1,4 @@
-# Paritosh Raikar — portfolio
+# Paritosh Raikar: portfolio
 
 Static site built with [Astro](https://astro.build). Self-hosted fonts (Newsreader, Inter Tight, JetBrains Mono via `@fontsource`), no external requests, a few lines of vanilla JS for the audience switcher and section index.
 

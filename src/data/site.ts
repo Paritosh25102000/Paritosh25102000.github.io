@@ -8,7 +8,7 @@ export const isPlaceholder = (v: string) => v.trim().startsWith('[');
 export const site = {
   name: 'Paritosh Raikar',
   location: 'Boston, MA',
-  title: 'Paritosh Raikar — AI solutions analyst',
+  title: 'Paritosh Raikar · AI solutions analyst',
   description:
     'Paritosh Raikar works in applied AI and analytics. Based in Boston, finishing an MS in Business Analytics at Babson College, and writing Unsupervised, a bi-weekly newsletter on practical AI.',
   ogImage: '/og.png',
@@ -25,7 +25,7 @@ export const hero = {
   variants: [
     {
       label: 'Anyone',
-      lede: 'Applied AI and analytics, from Boston.',
+      lede: 'Applied AI and analytics.',
       text: [
         'I’m an AI Marketing Intern at [Resurety](https://resurety.com), a climate tech company in Boston, and this summer I was an AI fellow at [Technology Innovation Studio](https://tins.world) (TINS), advising early-stage founders. Before that I consulted for European firms on India entry and held founder’s office roles at MedTech startups. I’ve also researched AI maturity models with [Professor Nada Hashmi](https://nadahashmi.com) and built agentic RAG through the AI innovation fellowship at the [C. Dean Metropoulos Institute](https://www.babson.edu/c-dean-metropoulos-institute-for-technology-and-entrepreneurship/).',
         'I write [Unsupervised](/writing), a bi-weekly newsletter on practical AI. [What I’ve built](#work) is below, and here’s my [resume](' + contact.resume + ').',
@@ -35,7 +35,7 @@ export const hero = {
       label: 'Recruiters',
       lede: 'Open to roles in applied AI and analytics.',
       text: [
-        'I work in applied AI and analytics — AI solutions analyst first, and also data analyst, business analyst and founder’s office. I’m in Boston, finishing an MS in Business Analytics at [Babson College](https://www.babson.edu/). Here’s my [resume](' + contact.resume + '), or [email me](mailto:' + contact.email + ').',
+        'I work in applied AI and analytics: AI solutions analyst first, and also data analyst, business analyst and founder’s office. I’m in Boston, finishing an MS in Business Analytics at [Babson College](https://www.babson.edu/). Here’s my [resume](' + contact.resume + '), or [email me](mailto:' + contact.email + ').',
       ],
     },
     {
@@ -92,7 +92,7 @@ export const experience = [
     role: 'AI Marketing Intern',
     org: 'Resurety',
     url: 'https://resurety.com',
-    when: 'Sep 2026 – present',
+    when: 'Sep 2026 - present',
     place: 'Boston, MA',
     note: 'Built a 3-agent n8n workflow automating weekly content for three clean energy verticals, and automated outbound prospecting in Clay.',
   },
@@ -100,7 +100,7 @@ export const experience = [
     role: 'AI Fellow',
     org: 'Technology Innovation Studio (TINS)',
     url: 'https://tins.world',
-    when: 'May 2026 – Aug 2026',
+    when: 'May 2026 - Aug 2026',
     place: 'Cambridge, MA',
     note: 'Assessed data quality, lineage, and architectural readiness across 8+ early-stage AI products, informing 6 investment decisions.',
   },
@@ -108,7 +108,7 @@ export const experience = [
     role: 'AI Innovation Fellow',
     org: 'C. Dean Metropoulos Institute, Babson College',
     url: 'https://www.babson.edu/c-dean-metropoulos-institute-for-technology-and-entrepreneurship/',
-    when: 'Feb 2026 – present',
+    when: 'Feb 2026 - present',
     place: 'Boston, MA',
     note: 'Benchmarked 15+ agents and implemented MCP on Microsoft Copilot and Azure, lifting policy-query retrieval accuracy by 34% and cutting policy-resolution time by 22%.',
   },
@@ -116,7 +116,7 @@ export const experience = [
     role: 'Research Assistant (On-Campus)',
     org: 'Babson College',
     url: 'https://www.babson.edu/',
-    when: 'Jan 2026 – May 2026',
+    when: 'Jan 2026 - May 2026',
     place: 'Boston, MA',
     note: 'Researched GenAI, collective intelligence, and workforce readiness under [Prof. Nada Hashmi](https://nadahashmi.com).',
   },
@@ -124,7 +124,7 @@ export const experience = [
     role: 'Consultant',
     org: 'SpicyRocket',
     url: 'https://spicyrocket.in/',
-    when: 'Jun 2024 – Aug 2025',
+    when: 'Jun 2024 - Aug 2025',
     place: 'Remote',
     note: 'Built data models, market-sizing, and self-service analytics for European clients entering India, work that contributed to 18% market share capture in a target market.',
   },
@@ -132,7 +132,7 @@ export const experience = [
     role: 'Founder’s Office Associate',
     org: 'Maker’s Nest',
     url: 'https://www.makersnests.com/',
-    when: 'Jun 2023 – May 2024',
+    when: 'Jun 2023 - May 2024',
     place: 'Remote',
     note: 'Optimized product roadmaps for four medical devices and improved customer engagement by 34% through funnel analysis and AI-driven GTM work.',
   },
@@ -140,7 +140,7 @@ export const experience = [
     role: 'Intern Data Scientist',
     org: 'IHX',
     url: 'https://www.ihx.in/',
-    when: 'Jan 2023 – May 2023',
+    when: 'Jan 2023 - May 2023',
     place: 'Remote',
     note: 'Re-engineered a healthcare claims data pipeline, cutting processing time by 20%, and built Power BI and Tableau dashboards on claims KPIs.',
   },
@@ -154,15 +154,15 @@ export const tools = [
 ];
 
 export const education = [
-  { degree: 'MS, Business Analytics', school: 'Babson College', url: 'https://www.babson.edu/', when: 'Aug 2025 – Dec 2026' },
-  { degree: 'MS, Data Science', school: 'Christ University', url: 'https://www.christuniversity.in/', when: 'Aug 2021 – May 2023' },
-  { degree: 'BS, Statistics', school: 'Fergusson College, India', url: 'https://www.fergusson.edu/', when: 'Jun 2018 – May 2021' },
+  { degree: 'MS, Business Analytics', school: 'Babson College', url: 'https://www.babson.edu/', when: 'Aug 2025 - Dec 2026' },
+  { degree: 'MS, Data Science', school: 'Christ University', url: 'https://www.christuniversity.in/', when: 'Aug 2021 - May 2023' },
+  { degree: 'BS, Statistics', school: 'Fergusson College, India', url: 'https://www.fergusson.edu/', when: 'Jun 2018 - May 2021' },
 ];
 
 export const newsletter = {
   name: 'Unsupervised',
   platform: 'LinkedIn newsletter',
-  tagline: 'decoding tomorrow’s AI — an aluminati initiative',
+  tagline: 'decoding tomorrow’s AI, an aluminati initiative',
   description:
     'A bi-weekly newsletter on practical AI, built on interviews with AI founders and leaders. Ten editions so far, read by about 2,600 subscribers.',
   subscribers: '~2,600',
