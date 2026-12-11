@@ -1,0 +1,164 @@
+{
+  "title": "Paritosh Raikar Resume",
+  "name": "PARITOSH RAIKAR",
+  "contact": [
+    "Boston, MA",
+    "[857-605-1174](tel:+18576051174)",
+    "[raikarparitosh@gmail.com](mailto:raikarparitosh@gmail.com)",
+    "[linkedin.com/in/paritoshraikar](https://www.linkedin.com/in/paritoshraikar)"
+  ],
+  "education": [
+    {
+      "school": "**[BABSON COLLEGE](https://www.babson.edu/)**",
+      "degree": "Master of Science in Business Analytics",
+      "gpa": "GPA: 3.84/4.00",
+      "place": "Boston, MA",
+      "when": "Aug 2025 - Dec 2026"
+    },
+    {
+      "school": "**CHRIST UNIVERSITY**",
+      "degree": "Master of Science in Data Science",
+      "gpa": "GPA: 3.49/4.00",
+      "place": "India",
+      "when": "Aug 2021 - May 2023"
+    },
+    {
+      "school": "**FERGUSSON COLLEGE**",
+      "degree": "Bachelor of Science in Statistics",
+      "gpa": "GPA: 9.29/10.00",
+      "place": "India",
+      "when": "Jun 2018 - May 2021"
+    }
+  ],
+  "experience": [
+    {
+      "org": "**[RESURETY](https://resurety.com/)**",
+      "about": "(Clean energy analytics company)",
+      "role": "AI Marketing Intern",
+      "place": "Boston, MA",
+      "when": "Sep 2026 - Present",
+      "bullets": [
+        "Built a **3**-agent n8n workflow (scraper, brand voice, compliance) automating weekly content for **3** clean energy verticals.",
+        "Automated outbound prospecting in Clay, enabling sales reps to define ICP parameters and receive a fully enriched, hyper-personalized prospect list with zero manual research."
+      ]
+    },
+    {
+      "org": "**[TECHNOLOGY INNOVATION STUDIO](https://tins.world/)**",
+      "about": "(TINS, an AI venture studio)",
+      "role": "AI Fellow",
+      "place": "Cambridge, MA",
+      "when": "May 2026 - Aug 2026",
+      "bullets": [
+        "Assessed data quality, lineage, and architectural readiness across **8+** early-stage AI products using structured evaluation frameworks, and synthesized findings into stakeholder reports that informed **6** investment decisions.",
+        "Built portfolio monitoring and investor-memo generation agents to support fundraising and investor outreach.",
+        "Led AI workshops on AI Governance and Data Provenance, building AI literacy across the studio’s portfolio."
+      ]
+    },
+    {
+      "org": "**[C. DEAN METROPOULOS INSTITUTE](https://www.babson.edu/c-dean-metropoulos-institute-for-technology-and-entrepreneurship/)**",
+      "about": "",
+      "role": "AI Innovation Fellow (On-Campus)",
+      "place": "Boston, MA",
+      "when": "Feb 2026 - Sep 2026",
+      "bullets": [
+        "Benchmarked **15+** agents on accuracy, reliability, and attention to detail, lifting policy-query retrieval accuracy by **34%**.",
+        "Implemented Model Context Protocol (MCP) on Microsoft Copilot and Azure, loading **12+** policy documents into a queryable DB.",
+        "Cut policy-resolution time by **22%**, enabling non-technical staff to self-serve credit transfers without escalation."
+      ]
+    },
+    {
+      "org": "**[SPICYROCKET](https://www.linkedin.com/company/spicyrocketventure/about/)**",
+      "about": "(Boutique European consultancy for India market entry)",
+      "role": "Consultant",
+      "place": "Remote",
+      "when": "Jun 2024 - Aug 2025",
+      "bullets": [
+        "Translated business requirements into data models, metrics frameworks, and visualization tools; delivered India-entry market sizing that informed client strategy, contributing to **18%** market share capture in a client’s target Indian market.",
+        "Developed **8+** Python and R statistical models and self-service analytics tools, improving prediction accuracy by **17%** and letting non-technical stakeholders query and interpret outputs independently."
+      ]
+    },
+    {
+      "org": "**[MAKER’S NEST PVT LTD](https://www.makersnests.com/)**",
+      "about": "(Low-cost voice prosthesis startup)",
+      "role": "Founder’s Office Associate",
+      "place": "Remote",
+      "when": "Jun 2023 - May 2024",
+      "bullets": [
+        "Optimized product roadmaps for **4** flagship medical devices, influencing **7+** key product decisions via **12+** AI-powered reports.",
+        "Ran primary and secondary research (interviews, literature review, source triangulation) that shaped clinical decisions.",
+        "Improved customer engagement by **34%** in **8** months via user funnel analysis and AI-driven GTM strategies."
+      ]
+    },
+    {
+      "org": "**[IHX PRIVATE LTD](https://www.ihx.in/)**",
+      "about": "(Healthcare claims MedTech startup)",
+      "role": "Intern Data Scientist",
+      "place": "Remote",
+      "when": "Jan 2023 - May 2023",
+      "bullets": [
+        "Re-engineered a healthcare claims data pipeline, reducing processing time by **20%** across financial and clinical datasets.",
+        "Wrote SQL queries on claims data to feed Power BI and Tableau dashboards tracking operational and financial KPIs.",
+        "Executed systematic data quality monitoring, identifying and resolving **40+** pipeline defects and establishing QA protocols."
+      ]
+    }
+  ],
+  "projects": [
+    [
+      "**[Climate-Tech RAG Evaluation](https://paritosh25102000.github.io/rag-eval)**",
+      "[GitHub](https://github.com/Paritosh25102000/climate-rag-eval)",
+      "Benchmarked a fully local RAG pipeline (Ollama) on a **50**-question power-market gold set: **98%** retrieval recall, **89%** accuracy from a 2B model in under a second, and no hallucinated answers."
+    ],
+    [
+      "**[Hospital Readmission Context Board](https://readmission-board.streamlit.app/)**",
+      "[GitHub](https://github.com/Paritosh25102000/readmission-board)",
+      "Flags hospitals with worse-than-expected readmissions (CMS HRRP, CDC SVI) and county context. DuckDB, Streamlit, guarded NL-to-SQL with built-in questions."
+    ],
+    [
+      "**[County Climate-Health Explorer](https://climate-health-explorer.streamlit.app/)**",
+      "[GitHub](https://github.com/Paritosh25102000/climate-health-explorer)",
+      "EPA AQI, NOAA heat, CDC PLACES asthma/COPD, MA 2018-2024. DuckDB, Streamlit."
+    ],
+    [
+      "**[Smart SAR](https://github.com/Paritosh25102000/Smart-SAR)**",
+      "Built an explainable ML and LLM pipeline for financial fraud detection on complex transactional datasets, enforcing data quality standards for compliance stakeholders and cutting investigative time by **60%**."
+    ],
+    [
+      "**Admissions AI Agent**",
+      "Architected a GenAI agent (Microsoft Copilot + LangChain, RAG, **90%** accuracy) with MCP on Azure. _Built under contract for Babson; code confidential._"
+    ]
+  ],
+  "positions": [
+    {
+      "org": "**[ALUMINATI](https://paritosh25102000.github.io/aluminati-site/)**",
+      "role": "Founder (Proof of Concept, Part-time)",
+      "place": "India",
+      "when": "Apr 2025 - Sep 2025",
+      "desc": "Tested demand for candid, alumni-led college advice: collected **30+** alumni stories and published **16** on a prototype site."
+    },
+    {
+      "org": "**[BABSON COLLEGE](https://www.babson.edu/)**",
+      "role": "Research Assistant (On-Campus)",
+      "place": "Boston, MA",
+      "when": "Jan 2026 - May 2026",
+      "desc": "Researched GenAI, collective intelligence, and workforce readiness under [Prof. Nada Hashmi](https://scholar.google.com/citations?user=V2nkZ5IAAAAJ&hl=en)."
+    }
+  ],
+  "skills": [
+    [
+      "Technical",
+      "Python, R, SQL, PostgreSQL, Excel, Tableau, Power BI, Azure, SharePoint, Microsoft Office Suite, Regression Modeling"
+    ],
+    [
+      "AI, Automation & Web",
+      "LangChain, Claude Code, n8n, Clay, ElevenLabs, NLP; JavaScript, TypeScript, React"
+    ],
+    [
+      "Strategy & BI",
+      "BI Dashboards, Self-Service Analytics, Trend Forecasting, Data Governance, AI Safety Evaluation, GTM Strategy"
+    ],
+    [
+      "Work authorization",
+      "STEM OPT (3 years); no sponsorship required currently"
+    ]
+  ]
+}
