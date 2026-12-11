@@ -143,6 +143,14 @@ export const experience = [
     note: 'Researched GenAI, collective intelligence, and workforce readiness under [Prof. Nada Hashmi](https://nadahashmi.com).',
   },
   {
+    role: 'Founder (proof of concept)',
+    org: 'Aluminati',
+    url: 'https://paritosh25102000.github.io/aluminati-site/',
+    when: 'Apr 2025 - Sep 2025',
+    place: 'Mumbai, India',
+    note: 'A proof of concept, not an operating company. Tested whether students want candid, no-fluff advice from alumni before choosing a college: collected 30+ alumni stories from IIMs, IITs and other institutions, published 16 on a [prototype site](https://paritosh25102000.github.io/aluminati-site/), and scoped a “Career Compass” MVP for early-career guidance.',
+  },
+  {
     role: 'Consultant',
     org: 'SpicyRocket',
     url: 'https://spicyrocket.in/',
