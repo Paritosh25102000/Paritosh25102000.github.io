@@ -60,6 +60,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'Climate-Tech RAG Evaluation',
+    year: '2026',
+    role: '',
+    summary:
+      'Built an evaluation harness for a fully local RAG pipeline over power-market documentation, with a 50-question gold set scoring retrieval, correctness, abstention and faithfulness across chunk sizes, embedders and LLMs. The best setup retrieved 98% of evidence, a 2B model answered 89% correctly in under a second, and no model invented answers. Auditing the grader first showed 9 of 24 initial errors were scoring mistakes.',
+    stack: ['Python', 'Ollama', 'RAG', 'LLM evaluation'],
+    link: '/rag-eval',
+    repo: 'https://github.com/Paritosh25102000/climate-rag-eval',
+  },
+  {
     title: 'Hospital Readmission Context Board',
     year: '2026',
     role: '',

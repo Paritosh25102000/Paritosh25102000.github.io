@@ -1,0 +1,184 @@
+---
+import Base from '../layouts/Base.astro';
+import Ref from '../components/Ref.astro';
+import { ragEval as R } from '../data/rag-eval';
+
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const best = R.retrieval.rows.find((r) => r.size === 700 && r.embedder === 'embeddinggemma')!;
+const gemma = R.models[0];
+const chartData = JSON.stringify(R);
+---
+<Base
+  title="Climate-Tech RAG Evaluation · Paritosh Raikar"
+  description="A 50-question benchmark of a fully local RAG pipeline on US power-market documentation: retrieval, correctness, abstention and faithfulness across chunk sizes, embedding models and LLMs."
+>
+  <section class="wrap hero" aria-labelledby="t">
+    <p class="label">Project · 2026</p>
+    <h1 id="t" class="cs-title">Climate-Tech RAG Evaluation</h1>
+    <div class="prose">
+      <p class="lede">Can a small model running on a laptop answer expert questions about power markets, and when does it fail?</p>
+      <p>I built an evaluation harness for a fully local retrieval-augmented generation (RAG) pipeline. The knowledge base is the documentation for Load Crunch, a system dynamics simulator of a PJM-sized US grid region: data center load growth, capacity prices, interconnection queues, household bills and emissions. Every model runs on a MacBook through Ollama, so no data leaves the machine.</p>
+    </div>
+    <p class="meta cs-links">Python, Ollama, NumPy, RAG, LLM evaluation · <Ref href={R.repo} label="Code on GitHub" /></p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="k-h">
+    <h2 id="k-h" class="label sh">Results at a glance</h2>
+    <dl class="kpis">
+      <div><dt>Evidence retrieved</dt><dd>{pct(best.recall)}</dd><p>of gold passages in the top 4 chunks</p></div>
+      <div><dt>Answered correctly</dt><dd>{gemma.correct}/{R.answerable}</dd><p>gemma4:e2b, 0.7 seconds per question</p></div>
+      <div><dt>Invented answers</dt><dd>0/18</dd><p>every model declined all 6 unanswerable questions</p></div>
+      <div><dt>Grader errors caught</dt><dd>9/24</dd><p>first-pass "wrong" answers that were actually right</p></div>
+    </dl>
+  </section>
+
+  <section class="wrap section" aria-labelledby="m-h">
+    <h2 id="m-h" class="label sh">How it works</h2>
+    <div class="prose">
+      <p>I wrote 50 questions with known answers and marked the exact passage that supports each one. They cover six types, because each fails differently: 14 single-fact lookups, 6 numeric questions, 11 causal explanations, 5 scenario-table readings, 8 questions that combine passages, and 6 the documents can't answer, to test whether a model admits it.</p>
+      <p>The harness runs in two stages. First it sweeps chunk sizes and embedding models and measures retrieval alone, which is cheap. Then it runs each language model on the best retrieval setup. Each answer is scored on whether every key fact is present, whether the model says "I don't know" when it should, whether an LLM judge finds each claim supported by the retrieved text, and how long it took. Every wrong answer is labeled a retrieval miss (the evidence never reached the model) or a generation miss (it did, and the model still got it wrong).</p>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="r-h">
+    <h2 id="r-h" class="label sh">1 · Retrieval</h2>
+    <div class="prose"><p class="display">Medium chunks and the right embedder find almost everything.</p>
+      <p>700-character chunks embedded with embeddinggemma put the supporting passage in the top four results 98% of the time. Smaller chunks lose the surrounding context; larger ones dilute the match. nomic-embed-text trailed at every size.</p></div>
+    <figure class="cs-fig">
+      <figcaption><span class="cs-ft">Recall@4 by chunk size</span><span class="meta">Share of gold evidence passages retrieved, 44 answerable questions</span></figcaption>
+      <div class="cs-chart"><canvas id="c-recall" role="img" aria-label="Bar chart of recall at 4 by chunk size and embedding model. Details in the table below."></canvas></div>
+      <details class="cs-table"><summary class="meta">Table view</summary>
+        <table><thead><tr><th>Chunk size</th><th>Embedder</th><th>Recall@4</th><th>MRR</th></tr></thead>
+          <tbody>{R.retrieval.rows.map((r) => <tr><td>{r.size} chars</td><td>{r.embedder}</td><td>{(r.recall * 100).toFixed(1)}%</td><td>{r.mrr.toFixed(2)}</td></tr>)}</tbody></table>
+      </details>
+    </figure>
+  </section>
+
+  <section class="wrap section" aria-labelledby="g-h">
+    <h2 id="g-h" class="label sh">2 · Generation</h2>
+    <div class="prose"><p class="display">The three models are statistically tied. One is 37 times faster.</p>
+      <p>With retrieval nearly perfect, every remaining error happened with the right passage already in front of the model. qwen3, which reasons before it answers, scored highest, but its lead sits inside the margin of error and costs 26 seconds a question. gemma4:e2b, at two billion parameters, answered in under a second.</p></div>
+    <div class="scroll"><table class="cs-models">
+      <thead><tr><th>Model</th><th>Correct</th><th>95% interval</th><th>Faithfulness</th><th>Median time</th></tr></thead>
+      <tbody>{R.models.map((m) => <tr><td>{m.name}</td><td>{m.correct}/{R.answerable} ({pct(m.correct / R.answerable)})</td><td>{pct(m.ci[0])}–{pct(m.ci[1])}</td><td>{pct(m.faithfulness)}</td><td>{m.latency} s</td></tr>)}</tbody>
+    </table></div>
+    <figure class="cs-fig">
+      <figcaption><span class="cs-ft">Correct answers by question type</span><span class="meta">Share fully correct within each type, best retrieval setup</span></figcaption>
+      <div class="cs-chart"><canvas id="c-cats" role="img" aria-label="Bar chart of share correct by question type for each model. Details in the table below."></canvas></div>
+      <details class="cs-table"><summary class="meta">Table view</summary>
+        <table><thead><tr><th>Type</th>{R.models.map((m) => <th>{m.name}</th>)}</tr></thead>
+          <tbody>{R.categoryLabels.map((c, i) => <tr><td>{c}</td>{R.models.map((m) => <td>{pct(m.byCategory[i])}</td>)}</tr>)}</tbody></table>
+      </details>
+    </figure>
+  </section>
+
+  <section class="wrap section" aria-labelledby="f-h">
+    <h2 id="f-h" class="label sh">3 · Where small models fail</h2>
+    <div class="prose"><p class="display">Fifteen errors, four patterns.</p></div>
+    <ol class="entries numbered">
+      <li class="entry"><h3>Adjacent table rows</h3><p class="note">Asked about the "AI bust" scenario, gemma4 and llama3.2 gave the lesson from the next row, "Bust, planners learn". gemma4 also reported Clean push emissions as 311 Mt, the Current path figure. gemma4 got 60% of scenario questions right; qwen3 got all of them.</p></li>
+      <li class="entry"><h3>Needles in long lists</h3><p class="note">The one question every model missed asks how version 2 of the simulator fixed a startup artifact. The answer, steady-state initialization, is one item in a long comma-separated list, and each model picked a different wrong item.</p></li>
+      <li class="entry"><h3>How instead of why</h3><p class="note">Asked why solar earns less capacity credit as it grows, two models described the formula (an exponential decay) rather than the reason: the riskiest hours shift to evenings and winter mornings.</p></li>
+      <li class="entry"><h3>Combining two facts</h3><p class="note">One question needs 80% of the cost of new entry, $464 per MW-day, to give about $371. gemma4 found the 80% and then quoted an unrelated $314 price cap; llama3.2 multiplied by the wrong number.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="a-h">
+    <h2 id="a-h" class="label sh">4 · Fixing the measurement first</h2>
+    <div class="prose">
+      <p class="display">Nine of the first 24 "errors" were mine.</p>
+      <p>The first full run marked 24 answers wrong. Reading each one showed nine were correct. All three models wrote "15 shortage hours" where my checker looked for "15 hours". The source document itself gives one bill as $140 in one section and $141 in another, and the models quoted whichever they retrieved. Two more answers were right in different words.</p>
+      <p>I loosened those four questions, logged each change and the reason in the gold set, and re-scored the saved answers without calling any model again. The rule I followed: change a question only when the model's answer is genuinely right, never because a model got it wrong. Otherwise the test quietly bends toward the models.</p>
+      <p>Two more measurement bugs came out of smoke tests. A thinking model's visible reasoning quoted my "I don't know" instruction, so it was scored as refusing. And a bootstrap interval reported 100%–100% for a perfect score on 10 questions; a Wilson interval gives the honest 72%–100%.</p>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="l-h">
+    <h2 id="l-h" class="label sh">Limits and next steps</h2>
+    <div class="prose">
+      <p>Fifty questions written by one person from the documents they test is a small, friendly benchmark: differences under about 12 points are noise. Faithfulness is graded by gemma4:e2b, a small judge, and scores running 9 to 14 points below correctness suggest it is noisy; I'd hand-check it before relying on it.</p>
+      <p>Next: rewrite the scenario table as one self-contained sentence per scenario and measure whether the row mix-ups disappear; add keyword search alongside vectors for exact figures; and compare the judge against a larger model.</p>
+      <p><Ref href={R.repo} label="Code, gold set and results on GitHub" /></p>
+    </div>
+  </section>
+
+  <script type="application/json" id="rag-data" set:html={chartData} />
+</Base>
+
+<style>
+  .cs-title { font-weight: 400; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.02; letter-spacing: -.02em; margin: .5rem 0 clamp(1.5rem, 3vw, 2.5rem); max-width: 14ch; }
+  .cs-links { margin-top: 1.75rem; }
+  .section .prose + .scroll, .section .prose + .cs-fig, .section .prose + .entries { margin-top: 2.25rem; }
+  .display { margin-bottom: 1rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem 2.5rem; margin: 0; }
+  .kpis div { border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .kpis dt { font-family: var(--sans); font-size: .875rem; color: var(--muted); }
+  .kpis dd { margin: .25rem 0 .35rem; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .kpis p { font-family: var(--sans); font-size: .875rem; color: var(--muted); }
+  .cs-fig { margin: 2.25rem 0 0; max-width: 52rem; }
+  .cs-fig figcaption { display: flex; flex-direction: column; gap: .15rem; margin-bottom: 1rem; }
+  .cs-ft { font-family: var(--sans); font-size: 1rem; font-weight: 500; }
+  .cs-fig .meta { margin-top: 0; }
+  .cs-chart { position: relative; height: 300px; }
+  .cs-table { margin-top: .75rem; }
+  .cs-table summary { cursor: pointer; }
+  table { border-collapse: collapse; font-family: var(--sans); font-size: .875rem; margin-top: .75rem; min-width: 100%; }
+  th, td { text-align: left; padding: .5rem 1.25rem .5rem 0; border-top: 1px solid var(--rule); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  thead th { color: var(--muted); font-weight: 400; border-top: 0; }
+  .cs-models { max-width: 52rem; }
+  .scroll { overflow-x: auto; }
+  .entries .entry h3 { font-size: clamp(1.35rem, 2.4vw, 1.6rem); }
+</style>
+
+<script>
+  import { Chart, BarController, BarElement, CategoryScale, LinearScale, Tooltip, Legend } from 'chart.js';
+  Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
+
+  const D = JSON.parse(document.getElementById('rag-data')!.textContent || '{}');
+  // Categorical slots validated against this site's surfaces (#161310 dark, #f4f0e8 light)
+  const PALETTE = { dark: ['#5aa2f0', '#e8764f', '#1fa585'], light: ['#2f7fd6', '#d9692b', '#12917a'] };
+  const charts: Chart[] = [];
+
+  function draw() {
+    charts.forEach((c) => c.destroy());
+    charts.length = 0;
+    const root = getComputedStyle(document.documentElement);
+    const v = (n: string) => root.getPropertyValue(n).trim();
+    const mode = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    const colors = PALETTE[mode], muted = v('--muted'), rule = v('--rule'), paper = v('--paper');
+    const font = { family: v('--sans') || 'system-ui', size: 12 };
+    const options = (label: (x: number) => string) => ({
+      responsive: true, maintainAspectRatio: false, animation: false as const,
+      interaction: { mode: 'index' as const, intersect: false },
+      plugins: {
+        legend: { position: 'bottom' as const, labels: { color: muted, boxWidth: 10, boxHeight: 10, font } },
+        tooltip: { callbacks: { label: (c: any) => ` ${c.dataset.label}: ${label(c.parsed.y)}` } },
+      },
+      scales: {
+        x: { ticks: { color: muted, font }, grid: { display: false }, border: { color: rule } },
+        y: { min: 0, max: 100, ticks: { color: muted, font, callback: (x: any) => `${x}%` }, grid: { color: rule }, border: { display: false } },
+      },
+    });
+    const bar = (label: string, data: number[], i: number) => ({
+      label, data, backgroundColor: colors[i % 3], borderRadius: 4, borderSkipped: 'start' as const,
+      borderWidth: { left: 2, right: 2, top: 0, bottom: 0 }, borderColor: paper, maxBarThickness: 44,
+    });
+    const pctLabel = (x: number) => `${x.toFixed(1)}%`;
+
+    const sizes = D.retrieval.sizes.map((s: number) => `${s} chars`);
+    charts.push(new Chart(document.getElementById('c-recall') as HTMLCanvasElement, {
+      type: 'bar',
+      data: { labels: sizes, datasets: D.retrieval.embedders.map((em: string, i: number) =>
+        bar(em, D.retrieval.sizes.map((s: number) => +(D.retrieval.rows.find((r: any) => r.size === s && r.embedder === em).recall * 100).toFixed(1)), i)) },
+      options: options(pctLabel),
+    }));
+    charts.push(new Chart(document.getElementById('c-cats') as HTMLCanvasElement, {
+      type: 'bar',
+      data: { labels: D.categoryLabels, datasets: D.models.map((m: any, i: number) => bar(m.name, m.byCategory.map((x: number) => +(x * 100).toFixed(1)), i)) },
+      options: options((x) => `${Math.round(x)}%`),
+    }));
+  }
+
+  draw();
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>
