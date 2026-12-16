@@ -25,7 +25,7 @@ export const hero = {
   variants: [
     {
       label: 'Anyone',
-      lede: 'Applied AI and analytics.',
+      lede: 'I build AI tools on real data, and the evals that show whether they work.',
       text: [
         'I’m an AI Marketing Intern at [Resurety](https://resurety.com), a climate tech company in Boston, and this summer I was an AI fellow at [Technology Innovation Studio](https://tins.world) (TINS), advising early-stage founders. Before that I consulted for European firms on India entry and held founder’s office roles at MedTech startups. I’ve also researched AI maturity models with [Professor Nada Hashmi](https://nadahashmi.com) and built agentic RAG through the AI innovation fellowship at the [C. Dean Metropoulos Institute](https://www.babson.edu/c-dean-metropoulos-institute-for-technology-and-entrepreneurship/).',
         'I write [Unsupervised](/writing), a bi-weekly newsletter on practical AI. [What I’ve built](#projects) is below, and here’s my [resume](' + contact.resume + ').',
@@ -74,8 +74,8 @@ export const projects: Project[] = [
     year: '2026',
     role: '',
     summary:
-      'Built a hospital operations board on CMS Hospital Readmissions Reduction Program (HRRP) and CDC Social Vulnerability Index (SVI) data. It flags sites with 30-day readmission performance worse than expected and shows the county community context they sit in. Ask the data uses a guarded NL-to-SQL layer; the public site answers built-in questions only.',
-    stack: ['DuckDB', 'Streamlit', 'Python'],
+      'Built a hospital operations board on CMS Hospital Readmissions Reduction Program (HRRP) and CDC Social Vulnerability Index (SVI) data. It flags sites with 30-day readmission performance worse than expected and shows the county community context they sit in. Ask the data uses a guarded NL-to-SQL layer, tested by an [eval suite](https://github.com/Paritosh25102000/readmission-board/tree/evals-harness/evals) of 43 questions (including 12 it must refuse) that grades the rows each query returns and reports pass^k across repeated runs.',
+    stack: ['DuckDB', 'Streamlit', 'Python', 'LLM evaluation'],
     link: 'https://readmission-board.streamlit.app/',
     repo: 'https://github.com/Paritosh25102000/readmission-board',
   },
@@ -84,8 +84,8 @@ export const projects: Project[] = [
     year: '2026',
     role: '',
     summary:
-      'Built a county-level explorer of EPA AQI, NOAA heat, and CDC PLACES asthma and COPD prevalence for Massachusetts, 2018-2024. Ask the data uses a guarded NL-to-SQL layer; the public site answers built-in questions only.',
-    stack: ['DuckDB', 'Streamlit', 'Python'],
+      'Built a county-level explorer of EPA AQI, NOAA heat, and CDC PLACES asthma and COPD prevalence for Massachusetts, 2018-2024. Ask the data uses a guarded NL-to-SQL layer with an [eval suite](https://github.com/Paritosh25102000/climate-health-explorer/tree/evals-harness/evals) of 40 questions built around the data’s traps (age-adjusted rates, missing monitors, daily vs yearly grain), which also measures how often the retry rescues a failed first query.',
+    stack: ['DuckDB', 'Streamlit', 'Python', 'LLM evaluation'],
     link: 'https://climate-health-explorer.streamlit.app/',
     repo: 'https://github.com/Paritosh25102000/climate-health-explorer',
   },
@@ -94,8 +94,8 @@ export const projects: Project[] = [
     year: '2026',
     role: '',
     summary:
-      'Built an explainable ML and LLM pipeline for financial fraud detection on complex transactional datasets, enforcing data quality standards for compliance stakeholders and cutting investigative time by 60%.',
-    stack: ['Python', 'XGBoost', 'SHAP', 'Streamlit', 'LLMs'],
+      'Built an explainable fraud pipeline: XGBoost scores transactions, SHAP explains each score, and an LLM drafts the Suspicious Activity Report. Its [evals](https://github.com/Paritosh25102000/Smart-SAR/tree/evals-harness/evals) check every narrative against the transaction facts with 11 code checks and an LLM judge measured on 60 labelled reports, and found the template fallback passed only 30% of cases and none below Critical risk.',
+    stack: ['Python', 'XGBoost', 'SHAP', 'Streamlit', 'LLMs', 'LLM evaluation'],
     link: 'https://github.com/Paritosh25102000/Smart-SAR',
   },
   {
@@ -177,7 +177,9 @@ export const experience = [
 ];
 
 export const tools = [
-  { group: 'Languages', items: ['Python', 'R'] },
+  { group: 'Languages', items: ['Python', 'SQL', 'R'] },
+  { group: 'AI & LLMs', items: ['RAG', 'LLM evaluation', 'LangChain', 'Ollama'] },
+  { group: 'Data & apps', items: ['DuckDB', 'Streamlit'] },
   { group: 'Business intelligence', items: ['Power BI', 'Tableau'] },
   { group: 'Agents & automation', items: ['n8n agents', 'Clay'] },
   { group: 'Platforms', items: ['MCP on Microsoft Copilot / Azure'] },
