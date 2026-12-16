@@ -56,6 +56,8 @@ export type Project = {
   stack: string[];
   link: string;
   repo?: string;
+  /** One line of headline results, shown in the accent colour on the card. */
+  highlight?: string;
 };
 
 export const projects: Project[] = [
@@ -67,6 +69,7 @@ export const projects: Project[] = [
       'Built an evaluation harness for a fully local RAG pipeline over power-market documentation, with a 50-question gold set scoring retrieval, correctness, abstention and faithfulness across chunk sizes, embedders and LLMs. The best setup retrieved 98% of evidence, a 2B model answered 89% correctly in under a second, and no model invented answers. Auditing the grader first showed 9 of 24 initial errors were scoring mistakes.',
     stack: ['Python', 'Ollama', 'RAG', 'LLM evaluation'],
     link: '/rag-eval',
+    highlight: '98% evidence retrieved · 89% correct · 0 invented answers',
     repo: 'https://github.com/Paritosh25102000/climate-rag-eval',
   },
   {
@@ -77,6 +80,7 @@ export const projects: Project[] = [
       'Built a hospital operations board on CMS Hospital Readmissions Reduction Program (HRRP) and CDC Social Vulnerability Index (SVI) data. It flags sites with 30-day readmission performance worse than expected and shows the county community context they sit in. Ask the data uses a guarded NL-to-SQL layer, tested by an [eval suite](https://github.com/Paritosh25102000/readmission-board/tree/main/evals) of 43 questions (including 12 it must refuse) that grades the rows each query returns and reports pass^k across repeated runs.',
     stack: ['DuckDB', 'Streamlit', 'Python', 'LLM evaluation'],
     link: 'https://readmission-board.streamlit.app/',
+    highlight: '43 eval tasks · 12 must-refuse cases · graded on result rows',
     repo: 'https://github.com/Paritosh25102000/readmission-board',
   },
   {
@@ -87,6 +91,7 @@ export const projects: Project[] = [
       'Built a county-level explorer of EPA AQI, NOAA heat, and CDC PLACES asthma and COPD prevalence for Massachusetts, 2018-2024. Ask the data uses a guarded NL-to-SQL layer with an [eval suite](https://github.com/Paritosh25102000/climate-health-explorer/tree/main/evals) of 40 questions built around the data’s traps (age-adjusted rates, missing monitors, daily vs yearly grain), which also measures how often the retry rescues a failed first query.',
     stack: ['DuckDB', 'Streamlit', 'Python', 'LLM evaluation'],
     link: 'https://climate-health-explorer.streamlit.app/',
+    highlight: '40 eval tasks · data traps tested · retry rescues measured',
     repo: 'https://github.com/Paritosh25102000/climate-health-explorer',
   },
   {
@@ -97,6 +102,7 @@ export const projects: Project[] = [
       'Built an explainable fraud pipeline: XGBoost scores transactions, SHAP explains each score, and an LLM drafts the Suspicious Activity Report. Its [evals](https://github.com/Paritosh25102000/Smart-SAR/tree/main/evals) check every narrative against the transaction facts with 11 code checks and an LLM judge measured on 60 labelled reports, and found the template fallback passed only 30% of cases and none below Critical risk.',
     stack: ['Python', 'XGBoost', 'SHAP', 'Streamlit', 'LLMs', 'LLM evaluation'],
     link: 'https://github.com/Paritosh25102000/Smart-SAR',
+    highlight: '11 code checks · LLM judge on 60 labelled reports',
   },
   {
     title: 'Admissions AI Agent',

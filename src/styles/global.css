@@ -94,6 +94,27 @@ h1 em { font-style: italic; }
 .meta { font-family: var(--sans); font-size: .875rem; color: var(--muted); margin-top: .5rem; }
 .note { font-size: 1.0625rem; line-height: 1.5; color: var(--muted); margin-top: .6rem; }
 
+/* project cards: the whole card opens the project; inner links sit above the stretched link */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
+.card { position: relative; display: flex; flex-direction: column; padding: 1.4rem 1.5rem 1.3rem; border: 1px solid var(--rule); border-radius: 6px; background: color-mix(in srgb, var(--ink) 3%, transparent); transition: border-color .2s, transform .2s, background-color .2s; }
+.card.is-link:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); transform: translateY(-2px); }
+.card.is-link:has(.stretch:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .75rem; letter-spacing: .06em; color: var(--muted); }
+.card h3 { font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 1.65rem); line-height: 1.15; letter-spacing: -.012em; margin-top: .6rem; }
+.card .stretch { text-decoration: none; }
+.card .stretch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.card .stretch:focus-visible { outline: none; }
+.card.is-link:hover h3 { color: var(--accent); }
+.card-hl { font-family: var(--mono); font-size: .78rem; line-height: 1.45; color: var(--accent); margin-top: .7rem; }
+.card-note { font-size: 1rem; line-height: 1.5; color: var(--muted); margin-top: .7rem; }
+.card-note a, .card-links a { position: relative; z-index: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; padding-top: 1rem; }
+.chips li { font-family: var(--sans); font-size: .72rem; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: .12rem .55rem; }
+.card-links { display: flex; gap: 1.25rem; margin-top: .9rem; font-family: var(--sans); font-size: .85rem; }
+.card-links a { text-decoration: none; }
+.card-links a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card.is-link:hover { transform: none; } }
+
 /* ledgers (tools, education, contact) */
 .ledger { max-width: 34em; }
 .ledger .entry { display: grid; grid-template-columns: minmax(7.5rem, 10rem) 1fr; column-gap: 1.5rem; padding-block: 1rem 1.1rem; }

@@ -23,14 +23,27 @@ const md = (s: string) =>
   <div id="work"></div>
   <section id="projects" class="wrap section" aria-labelledby="projects-h">
     <h2 id="projects-h" class="label sh">Projects</h2>
-    <ol class="entries numbered">
-      {projects.map((p) => (
-        <li class="entry">
-          <h3>{p.link ? <Ref href={p.link} label={p.title} external={!p.link.startsWith('/')} /> : p.title}</h3>
-          <p class="meta">{[p.role, p.year, p.stack.join(', ')].filter(Boolean).join(' · ')}{p.repo && <> · <Ref href={p.repo} label="GitHub" /></>}</p>
-          <p class="note" set:html={md(p.summary)} />
-        </li>
-      ))}
+    <ol class="cards">
+      {projects.map((p, i) => {
+        const href = p.link ? (p.link.startsWith('/') ? base + p.link : p.link) : '';
+        const ext = !!p.link && !p.link.startsWith('/');
+        const kind = !p.link ? '' : p.link.startsWith('/') ? 'Write-up' : p.link.includes('github.com') ? 'GitHub' : 'Live app';
+        return (
+          <li class={`card${href ? ' is-link' : ''}`}>
+            <p class="card-top"><span>{String(i + 1).padStart(2, '0')}</span>{p.year && <span>{p.year}</span>}</p>
+            <h3>{href ? <a class="stretch" href={href} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{p.title}</a> : p.title}</h3>
+            {p.highlight && <p class="card-hl">{p.highlight}</p>}
+            <p class="card-note" set:html={md(p.summary)} />
+            <ul class="chips" aria-label="Stack">{p.stack.map((t) => <li>{t}</li>)}</ul>
+            {(href || p.repo) && (
+              <p class="card-links">
+                {href && <a href={href} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{kind} <span aria-hidden="true">{ext ? '↗' : '→'}</span></a>}
+                {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>}
+              </p>
+            )}
+          </li>
+        );
+      })}
     </ol>
   </section>
 
