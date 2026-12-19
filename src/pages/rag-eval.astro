@@ -136,7 +136,7 @@ const chartData = JSON.stringify(R);
 
   const D = JSON.parse(document.getElementById('rag-data')!.textContent || '{}');
   // Categorical slots validated against this site's surfaces (#161310 dark, #f4f0e8 light)
-  const PALETTE = { dark: ['#5aa2f0', '#e8764f', '#1fa585'], light: ['#2f7fd6', '#d9692b', '#12917a'] };
+  const PALETTE = ['#5aa2f0', '#e8764f', '#1fa585'];
   const charts: Chart[] = [];
 
   function draw() {
@@ -144,8 +144,7 @@ const chartData = JSON.stringify(R);
     charts.length = 0;
     const root = getComputedStyle(document.documentElement);
     const v = (n: string) => root.getPropertyValue(n).trim();
-    const mode = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-    const colors = PALETTE[mode], muted = v('--muted'), rule = v('--rule'), paper = v('--paper');
+    const colors = PALETTE, muted = v('--muted'), rule = v('--rule'), paper = v('--paper');
     const font = { family: v('--sans') || 'system-ui', size: 12 };
     const options = (label: (x: number) => string) => ({
       responsive: true, maintainAspectRatio: false, animation: false as const,
@@ -180,5 +179,4 @@ const chartData = JSON.stringify(R);
   }
 
   draw();
-  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 </script>

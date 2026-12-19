@@ -11,14 +11,6 @@
   --gut: calc(max(0px, (100vw - 1280px) / 2) + var(--edge));
   color-scheme: dark;
 }
-:root[data-theme='light'] {
-  --paper: #f4f0e8;
-  --ink: #1a1814;
-  --muted: #5f594f;
-  --rule: rgba(26, 24, 20, 0.22);
-  --accent: #a83c24;
-  color-scheme: light;
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
@@ -53,12 +45,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .masthead nav a { font-family: var(--sans); font-size: .875rem; text-decoration: none; }
 .masthead nav a[aria-current] { text-decoration: underline; }
 .d, .index { display: none; }
-.theme { font: inherit; font-family: var(--sans); font-size: .875rem; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.theme:hover { color: var(--accent); }
-.theme { display: inline-flex; padding: .25rem; margin: -.25rem; }
-.theme svg { display: block; }
-.theme .moon, :root[data-theme='light'] .theme .sun { display: none; }
-:root[data-theme='light'] .theme .moon { display: block; }
 
 /* hero */
 .hero { padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 7vw, 5rem); }
