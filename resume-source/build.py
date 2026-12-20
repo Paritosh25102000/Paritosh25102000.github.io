@@ -48,7 +48,7 @@ doc = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{C["
 
 async def main():
     async with async_playwright() as pw:
-        b = await pw.chromium.launch()
+        b = await pw.chromium.launch(**({'executable_path': __import__('os').environ['CHROME_PATH']} if __import__('os').environ.get('CHROME_PATH') else {}))
         pg = await b.new_page()
         await pg.goto((HERE / f'resume-{VARIANT}.html').as_uri())
         await pg.evaluate('document.fonts.ready')

@@ -5,7 +5,9 @@
     "Boston, MA",
     "[857-605-1174](tel:+18576051174)",
     "[raikarparitosh@gmail.com](mailto:raikarparitosh@gmail.com)",
-    "[linkedin.com/in/paritoshraikar](https://www.linkedin.com/in/paritoshraikar)"
+    "[linkedin.com/in/paritoshraikar](https://www.linkedin.com/in/paritoshraikar)",
+    "[github.com/Paritosh25102000](https://github.com/Paritosh25102000)",
+    "[paritosh25102000.github.io](https://paritosh25102000.github.io)"
   ],
   "education": [
     {
@@ -39,7 +41,7 @@
       "when": "Sep 2026 - Present",
       "bullets": [
         "Built a **3**-agent n8n workflow (scraper, brand voice, compliance) automating weekly content for **3** clean energy verticals.",
-        "Automated outbound prospecting in Clay, enabling sales reps to define ICP parameters and receive a fully enriched, hyper-personalized prospect list with zero manual research."
+        "Automated outbound prospecting in Clay, so reps get enriched, personalized prospect lists without manual research."
       ]
     },
     {
@@ -49,9 +51,9 @@
       "place": "Cambridge, MA",
       "when": "May 2026 - Aug 2026",
       "bullets": [
-        "Assessed data quality, lineage, and architectural readiness across **8+** early-stage AI products using structured evaluation frameworks, and synthesized findings into stakeholder reports that informed **6** investment decisions.",
-        "Built portfolio monitoring and investor-memo generation agents to support fundraising and investor outreach.",
-        "Led AI workshops on AI Governance and Data Provenance, building AI literacy across the studio’s portfolio."
+        "Assessed data quality, lineage, and architecture of **8+** early-stage AI products; my reports informed **6** investment decisions.",
+        "Built portfolio-monitoring and investor-memo agents to support fundraising and investor outreach.",
+        "Led workshops on AI governance and data provenance for the studio’s portfolio companies."
       ]
     },
     {
@@ -73,8 +75,8 @@
       "place": "Remote",
       "when": "Jun 2024 - Aug 2025",
       "bullets": [
-        "Translated business requirements into data models, metrics frameworks, and visualization tools; delivered India-entry market sizing that informed client strategy, contributing to **18%** market share capture in a client’s target Indian market.",
-        "Developed **8+** Python and R statistical models and self-service analytics tools, improving prediction accuracy by **17%** and letting non-technical stakeholders query and interpret outputs independently."
+        "Built data models and India-entry market sizing for European clients, contributing to **18%** market share in a client’s target market.",
+        "Built **8+** Python and R statistical models and self-service tools, improving prediction accuracy by **17%**."
       ]
     },
     {
@@ -84,9 +86,9 @@
       "place": "Remote",
       "when": "Jun 2023 - May 2024",
       "bullets": [
-        "Optimized product roadmaps for **4** flagship medical devices, influencing **7+** key product decisions via **12+** AI-powered reports.",
-        "Ran primary and secondary research (interviews, literature review, source triangulation) that shaped clinical decisions.",
-        "Improved customer engagement by **34%** in **8** months via user funnel analysis and AI-driven GTM strategies."
+        "Wrote **12+** research reports that shaped **7+** product decisions on the roadmaps of **4** flagship medical devices.",
+        "Ran interviews and literature reviews that informed clinical decisions.",
+        "Improved customer engagement by **34%** in **8** months through funnel analysis and go-to-market changes."
       ]
     },
     {
@@ -98,7 +100,7 @@
       "bullets": [
         "Re-engineered a healthcare claims data pipeline, reducing processing time by **20%** across financial and clinical datasets.",
         "Wrote SQL queries on claims data to feed Power BI and Tableau dashboards tracking operational and financial KPIs.",
-        "Executed systematic data quality monitoring, identifying and resolving **40+** pipeline defects and establishing QA protocols."
+        "Set up data quality checks that caught and fixed **40+** pipeline defects, and wrote the team’s QA protocol."
       ]
     }
   ],
@@ -111,20 +113,20 @@
     [
       "**[Hospital Readmission Context Board](https://readmission-board.streamlit.app/)**",
       "[GitHub](https://github.com/Paritosh25102000/readmission-board)",
-      "Flags hospitals with worse-than-expected readmissions (CMS HRRP, CDC SVI) and county context. DuckDB, Streamlit, guarded NL-to-SQL with built-in questions."
+      "Flags hospitals with worse-than-expected readmissions (CMS HRRP, CDC SVI). NL-to-SQL with a **43**-task eval suite (**12** must-refuse cases) graded on result rows, with pass^k across repeated runs."
     ],
     [
       "**[County Climate-Health Explorer](https://climate-health-explorer.streamlit.app/)**",
       "[GitHub](https://github.com/Paritosh25102000/climate-health-explorer)",
-      "EPA AQI, NOAA heat, CDC PLACES asthma/COPD, MA 2018-2024. DuckDB, Streamlit."
+      "Massachusetts county explorer of EPA AQI, NOAA heat and CDC asthma/COPD, 2018-2024. NL-to-SQL with a **40**-task eval suite built around the data’s traps."
     ],
     [
       "**[Smart SAR](https://github.com/Paritosh25102000/Smart-SAR)**",
-      "Built an explainable ML and LLM pipeline for financial fraud detection on complex transactional datasets, enforcing data quality standards for compliance stakeholders and cutting investigative time by **60%**."
+      "XGBoost + SHAP fraud scoring with LLM-drafted SAR narratives, graded by **11** code checks and an LLM judge calibrated on **60** labelled reports; found the fallback narrative passed only **30%** of cases."
     ],
     [
       "**Admissions AI Agent**",
-      "Architected a GenAI agent (Microsoft Copilot + LangChain, RAG, **90%** accuracy) with MCP on Azure. _Built under contract for Babson; code confidential._"
+      "Built a GenAI agent for admissions questions (Microsoft Copilot + LangChain, RAG) with MCP on Azure. _Built under contract for Babson; code confidential._"
     ]
   ],
   "positions": [
@@ -145,16 +147,12 @@
   ],
   "skills": [
     [
-      "Technical",
-      "Python, R, SQL, PostgreSQL, Excel, Tableau, Power BI, Azure, SharePoint, Microsoft Office Suite, Regression Modeling"
+      "Languages & data",
+      "Python, SQL, R, PostgreSQL, DuckDB, Power BI, Tableau, Azure"
     ],
     [
-      "AI, Automation & Web",
-      "LangChain, Claude Code, n8n, Clay, ElevenLabs, NLP; JavaScript, TypeScript, React"
-    ],
-    [
-      "Strategy & BI",
-      "BI Dashboards, Self-Service Analytics, Trend Forecasting, Data Governance, AI Safety Evaluation, GTM Strategy"
+      "AI & automation",
+      "LLM evaluation, RAG, LangChain, MCP, Ollama, Streamlit, n8n, Clay, Claude Code"
     ],
     [
       "Work authorization",

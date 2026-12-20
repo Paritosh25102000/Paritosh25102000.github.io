@@ -109,7 +109,7 @@ export const projects: Project[] = [
     year: '',
     role: '',
     summary:
-      'Architected a GenAI agent (Microsoft Copilot + LangChain, RAG, 90% accuracy) with MCP on Azure. Built under contract for [Babson](https://www.babson.edu/); code confidential.',
+      'Built a GenAI agent for admissions questions (Microsoft Copilot + LangChain, RAG) with MCP on Azure. Built under contract for [Babson](https://www.babson.edu/); code confidential.',
     stack: ['Microsoft Copilot', 'LangChain', 'RAG', 'MCP', 'Azure'],
     link: '',
   },
