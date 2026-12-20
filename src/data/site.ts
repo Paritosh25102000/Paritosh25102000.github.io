@@ -161,7 +161,7 @@ export const experience = [
     org: 'SpicyRocket',
     url: 'https://www.linkedin.com/company/spicyrocketventure/home/',
     when: 'Jun 2024 - Aug 2025',
-    place: 'Remote',
+    place: 'Remote, India',
     note: 'Built data models, market-sizing, and self-service analytics for European clients entering India, work that contributed to 18% market share capture in a target market.',
   },
   {
@@ -169,7 +169,7 @@ export const experience = [
     org: 'Maker’s Nest',
     url: 'https://www.makersnests.com/',
     when: 'Jun 2023 - May 2024',
-    place: 'Remote',
+    place: 'Remote, India',
     note: 'Optimized product roadmaps for four medical devices and improved customer engagement by 34% through funnel analysis and AI-driven GTM work.',
   },
   {
@@ -177,7 +177,7 @@ export const experience = [
     org: 'IHX',
     url: 'https://www.ihx.in/',
     when: 'Jan 2023 - May 2023',
-    place: 'Remote',
+    place: 'Remote, India',
     note: 'Re-engineered a healthcare claims data pipeline, cutting processing time by 20%, and built Power BI and Tableau dashboards on claims KPIs.',
   },
 ];

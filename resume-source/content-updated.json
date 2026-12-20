@@ -21,14 +21,14 @@
       "school": "**[CHRIST UNIVERSITY](https://www.christuniversity.in/)**",
       "degree": "MS in Data Science",
       "gpa": "GPA 3.49/4.00",
-      "place": "India",
+      "place": "Bengaluru, India",
       "when": "Aug 2021 - May 2023"
     },
     {
       "school": "**[FERGUSSON COLLEGE](https://www.fergusson.edu/)**",
       "degree": "BS in Statistics",
       "gpa": "GPA 9.29/10.00",
-      "place": "India",
+      "place": "Pune, India",
       "when": "Jun 2018 - May 2021"
     }
   ],
@@ -72,7 +72,7 @@
       "org": "**[SPICYROCKET](https://www.linkedin.com/company/spicyrocketventure/home/)**",
       "about": "(European consultancy for India entry)",
       "role": "Consultant",
-      "place": "Remote",
+      "place": "Remote, India",
       "when": "Jun 2024 - Aug 2025",
       "bullets": [
         "Built India-entry market sizing for European clients, contributing to one client’s **18%** share of its target market.",
@@ -83,7 +83,7 @@
       "org": "**[MAKER’S NEST](https://www.makersnests.com/)**",
       "about": "(Voice prosthesis startup)",
       "role": "Founder’s Office Associate",
-      "place": "Remote",
+      "place": "Remote, India",
       "when": "Jun 2023 - May 2024",
       "bullets": [
         "Wrote **12+** research reports that shaped **7+** product decisions on the roadmaps of **4** flagship medical devices.",
@@ -94,7 +94,7 @@
       "org": "**[IHX PRIVATE LTD](https://www.ihx.in/)**",
       "about": "(Healthcare claims startup)",
       "role": "Intern Data Scientist",
-      "place": "Remote",
+      "place": "Remote, India",
       "when": "Jan 2023 - May 2023",
       "bullets": [
         "Re-engineered a healthcare claims pipeline, cutting processing time by **20%** across financial and clinical data.",
@@ -131,7 +131,7 @@
     {
       "org": "**[ALUMINATI](https://paritosh25102000.github.io/aluminati-site/)**",
       "role": "Founder (Proof of Concept, Part-time)",
-      "place": "India",
+      "place": "Mumbai, India",
       "when": "Apr 2025 - Sep 2025",
       "desc": "Collected **30+** alumni stories on college choice and published **16** on a prototype site."
     },
