@@ -149,7 +149,7 @@ export const experience = [
     note: 'Researched GenAI, collective intelligence, and workforce readiness under [Prof. Nada Hashmi](https://nadahashmi.com).',
   },
   {
-    role: 'Founder (proof of concept)',
+    role: 'Founder',
     org: 'Aluminati',
     url: 'https://paritosh25102000.github.io/aluminati-site/',
     when: 'Apr 2025 - Present',
