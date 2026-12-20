@@ -152,9 +152,9 @@ export const experience = [
     role: 'Founder (proof of concept)',
     org: 'Aluminati',
     url: 'https://paritosh25102000.github.io/aluminati-site/',
-    when: 'Apr 2025 - Sep 2025',
+    when: 'Apr 2025 - Present',
     place: 'Mumbai, India',
-    note: 'Tested whether students want candid, no-fluff advice from alumni before choosing a college: collected 30+ alumni stories from IIMs, IITs and other institutions, published 16 on a [prototype site](https://paritosh25102000.github.io/aluminati-site/), and scoped a “Career Compass” MVP for early-career guidance.',
+    note: 'Tested whether students want candid, no-fluff advice from alumni before choosing a college: collected 30+ alumni stories from IIMs, IITs and other institutions, published 16 on a [prototype site](https://paritosh25102000.github.io/aluminati-site/), and scoped a “Career Compass” MVP for early-career guidance. Since October 2025 it also publishes [Unsupervised](https://www.linkedin.com/newsletters/unsupervised-7388584880336560129/), a bi-weekly AI newsletter built on founder interviews.',
   },
   {
     role: 'Consultant',

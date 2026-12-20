@@ -36,7 +36,8 @@ for p in C['projects']:
 parts.append('<h2>Leadership &amp; Research</h2>')
 for j in C['positions']:
     left = f'{md(j["org"])}, <span class="m">{md(j["role"])}</span>'
-    parts.append('<div class="pos">' + row(left, j['place'], j['when']) + f'<p class="desc">{md(j["desc"])}</p></div>')
+    body = ('<ul>' + ''.join(f'<li>{md(b)}</li>' for b in j['desc']) + '</ul>') if isinstance(j['desc'], list) else f'<p class="desc">{md(j["desc"])}</p>'
+    parts.append('<div class="pos">' + row(left, j['place'], j['when']) + body + '</div>')
 parts.append('<h2>Skills</h2>')
 for k, v in C['skills']:
     parts.append(f'<p class="skill"><b>{md(k)}:</b> {md(v)}</p>')

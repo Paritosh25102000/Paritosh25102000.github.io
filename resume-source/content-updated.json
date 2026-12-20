@@ -126,18 +126,21 @@
   ],
   "positions": [
     {
+      "org": "**[ALUMINATI](https://paritosh25102000.github.io/aluminati-site/)**",
+      "role": "Founder",
+      "place": "Mumbai, India",
+      "when": "Apr 2025 - Present",
+      "desc": [
+        "Tested demand for alumni-led college advice: collected **30+** alumni stories and published **16** on a prototype site.",
+        "Launched [Unsupervised](https://www.linkedin.com/newsletters/unsupervised-7388584880336560129/) (Oct 2025), a bi-weekly AI newsletter of founder interviews: **10** editions, **2,600** subscribers."
+      ]
+    },
+    {
       "org": "**[BABSON COLLEGE](https://www.babson.edu/)**",
       "role": "Research Assistant (On-Campus)",
       "place": "Boston, MA",
       "when": "Jan 2026 - May 2026",
       "desc": "GenAI, collective intelligence, and workforce readiness, under [Prof. Nada Hashmi](https://scholar.google.com/citations?user=V2nkZ5IAAAAJ&hl=en)."
-    },
-    {
-      "org": "**[ALUMINATI](https://paritosh25102000.github.io/aluminati-site/)**",
-      "role": "Founder (Proof of Concept, Part-time)",
-      "place": "Mumbai, India",
-      "when": "Apr 2025 - Sep 2025",
-      "desc": "Collected **30+** alumni stories on college choice and published **16** on a prototype site."
     }
   ],
   "skills": [
