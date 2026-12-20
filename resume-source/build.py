@@ -12,7 +12,7 @@ def md(s):
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
     s = re.sub(r'(?<![\w/])_(.+?)_(?![\w])', r'<i>\1</i>', s)
     return s
-GAP = '<span class="gap"></span>'
+GAP = '\u2003\u2003'
 
 C = json.loads((HERE / f'content-{VARIANT}.json').read_text())
 

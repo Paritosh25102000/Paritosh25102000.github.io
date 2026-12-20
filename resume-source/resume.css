@@ -16,9 +16,8 @@ h1 { font-weight: 500; font-size: 22pt; line-height: var(--h1lh, 22pt); text-ali
 .contact a { color: #1a4f8b; }
 h2 { font-weight: 600; font-size: 11pt; line-height: 13pt; text-transform: uppercase; letter-spacing: var(--h2ls, .08em);
      border-bottom: .75pt solid #333; padding-bottom: var(--h2pb, 1pt); margin: var(--h2mt, 6pt) 0 var(--h2mb, 3pt); }
-.row { display: flex; justify-content: space-between; gap: 12pt; margin-top: var(--rowmt, 2pt); white-space: nowrap; }
+.row { display: flex; white-space: pre; justify-content: space-between; gap: 12pt; margin-top: var(--rowmt, 2pt); white-space: nowrap; }
 .row .r { font-weight: 500; }
-.gap { display: inline-block; width: 1.4em; }
 .job + .job { margin-top: var(--jobgap, 3.3pt); }
 ul { padding-left: 12.8pt; margin-top: var(--ulmt, .7pt); }
 .proj { margin-top: var(--projmt, 2.3pt); }
