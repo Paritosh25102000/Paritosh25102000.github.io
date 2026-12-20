@@ -76,7 +76,7 @@
       "when": "Jun 2024 - Aug 2025",
       "bullets": [
         "Built India-entry market sizing for European clients, contributing to one client’s **18%** share of its target market.",
-        "Built **8+** Python and R statistical models and self-service tools, improving prediction accuracy by **17%**."
+        "Developed **8+** Python and R statistical models and self-service tools, improving prediction accuracy by **17%**."
       ]
     },
     {
@@ -121,26 +121,22 @@
     [
       "**[Smart SAR](https://github.com/Paritosh25102000/Smart-SAR)**",
       "XGBoost + SHAP fraud scoring with LLM-drafted SAR narratives, graded by **11** code checks and an LLM judge calibrated on **60** labelled reports; found the fallback narrative passed only **30%** of cases."
-    ],
-    [
-      "**Admissions AI Agent**",
-      "GenAI agent (Copilot + LangChain, RAG, MCP on Azure). _Babson contract; code confidential._"
     ]
   ],
   "positions": [
-    {
-      "org": "**[ALUMINATI](https://paritosh25102000.github.io/aluminati-site/)**",
-      "role": "Founder (Proof of Concept, Part-time)",
-      "place": "Mumbai, India",
-      "when": "Apr 2025 - Sep 2025",
-      "desc": "Collected **30+** alumni stories on college choice and published **16** on a prototype site."
-    },
     {
       "org": "**[BABSON COLLEGE](https://www.babson.edu/)**",
       "role": "Research Assistant (On-Campus)",
       "place": "Boston, MA",
       "when": "Jan 2026 - May 2026",
       "desc": "GenAI, collective intelligence, and workforce readiness, under [Prof. Nada Hashmi](https://scholar.google.com/citations?user=V2nkZ5IAAAAJ&hl=en)."
+    },
+    {
+      "org": "**[ALUMINATI](https://paritosh25102000.github.io/aluminati-site/)**",
+      "role": "Founder (Proof of Concept, Part-time)",
+      "place": "Mumbai, India",
+      "when": "Apr 2025 - Sep 2025",
+      "desc": "Collected **30+** alumni stories on college choice and published **16** on a prototype site."
     }
   ],
   "skills": [

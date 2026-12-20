@@ -33,7 +33,7 @@ for j in C['experience']:
 parts.append('<h2>Projects</h2>')
 for p in C['projects']:
     parts.append(f'<p class="proj">{md(p[0])} ({md(p[1])}): {md(p[2])}</p>' if len(p) == 3 else f'<p class="proj">{md(p[0])}: {md(p[1])}</p>')
-parts.append('<h2>Positions of Responsibility</h2>')
+parts.append('<h2>Leadership &amp; Research</h2>')
 for j in C['positions']:
     left = f'{md(j["org"])}, <span class="m">{md(j["role"])}</span>'
     parts.append('<div class="pos">' + row(left, j['place'], j['when']) + f'<p class="desc">{md(j["desc"])}</p></div>')
