@@ -53,8 +53,7 @@
       "when": "May 2026 - Aug 2026",
       "bullets": [
         "Assessed data quality and architecture of **8+** early-stage AI products; reports informed **6** investment decisions.",
-        "Built portfolio-monitoring and investor-memo agents to support fundraising and investor outreach.",
-        "Led workshops on AI governance and data provenance for the studio’s portfolio companies."
+        "Built portfolio-monitoring and investor-memo agents to support fundraising and investor outreach."
       ]
     },
     {
@@ -98,27 +97,26 @@
       "place": "Bengaluru, India",
       "when": "Jan 2023 - May 2023",
       "bullets": [
-        "Re-engineered a healthcare claims pipeline, cutting processing time by **20%** across financial and clinical data.",
-        "Wrote SQL on claims data feeding Power BI and Tableau dashboards for operational and financial KPIs."
+        "Re-engineered a healthcare claims pipeline, cutting processing time by **20%** across financial and clinical data."
       ]
     }
   ],
   "projects": [
     [
       "**[Climate-Tech RAG Evaluation](https://github.com/Paritosh25102000/climate-rag-eval)**",
-      "Benchmarked a local RAG pipeline (Ollama) on a **50**-question gold set: **98%** retrieval recall, **89%** accuracy from a 2B model, no hallucinated answers."
+      "**98%** retrieval recall and **89%** accuracy on a **50**-question gold set, fully local."
     ],
     [
       "**[Hospital Readmission Context Board](https://github.com/Paritosh25102000/readmission-board)**",
-      "Flags hospitals with worse-than-expected readmissions (CMS HRRP, CDC SVI). NL-to-SQL with a **43**-task eval suite (**12** must-refuse) graded on result rows."
+      "CMS readmissions board with NL-to-SQL and a **43**-task eval suite."
     ],
     [
       "**[County Climate-Health Explorer](https://github.com/Paritosh25102000/climate-health-explorer)**",
-      "Massachusetts county explorer of EPA AQI, NOAA heat and CDC asthma/COPD, 2018-2024. NL-to-SQL with a **40**-task eval suite built around the data’s traps."
+      "Massachusetts air, heat and asthma explorer with a **40**-task NL-to-SQL eval suite."
     ],
     [
       "**[Smart SAR](https://github.com/Paritosh25102000/Smart-SAR)**",
-      "XGBoost + SHAP fraud scoring with LLM-drafted SAR narratives, graded by **11** code checks and an LLM judge calibrated on **60** labelled reports; found the fallback narrative passed only **30%** of cases."
+      "Fraud scoring with LLM-drafted SAR narratives, graded by **11** code checks and a calibrated LLM judge."
     ]
   ],
   "positions": [
@@ -128,8 +126,7 @@
       "place": "Mumbai, India",
       "when": "Apr 2025 - Present",
       "desc": [
-        "Tested demand for alumni-led college advice: collected **30+** alumni stories and published **16** on a prototype site.",
-        "Launched [Unsupervised](https://www.linkedin.com/newsletters/unsupervised-7388584880336560129/) (Oct 2025), a bi-weekly AI newsletter of founder interviews: **10** editions, **2,600** subscribers."
+        "Published **16** alumni college stories, then launched [Unsupervised](https://www.linkedin.com/newsletters/unsupervised-7388584880336560129/), an AI newsletter with **2,600** subscribers."
       ]
     },
     {

@@ -5,7 +5,7 @@
 @page { size: letter; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-print-color-adjust: exact; }
-body { font-family: 'EB Garamond', Garamond, serif; font-weight: 400; font-size: 11pt; line-height: 13.2pt; color: #111; }
+body { font-family: 'EB Garamond', Garamond, serif; font-weight: 400; font-size: 11pt; line-height: 14.2pt; color: #111; }
 main { width: 612pt; padding: var(--top, 22pt) 32.2pt 0; }
 a { color: #1a4f8b; text-decoration: none; }
 b { font-weight: 600; }
@@ -27,4 +27,4 @@ ul { padding-left: 12.8pt; margin-top: var(--ulmt, .7pt); }
 .pos + .pos { margin-top: var(--posgap, 4pt); }
 .skill { margin-top: var(--skillmt, 1.2pt); }
 
-:root { --top: 25.8pt; --cmt: 1.5pt; --h2mt: 6.75pt; --h2mb: 3.5pt; --ulmt: .8pt; }
+:root { --top: 30pt; --cmt: 3pt; --h2mt: 11pt; --h2mb: 5pt; --ulmt: 1.5pt; --jobgap: 6.5pt; --projmt: 4pt; --posgap: 6.5pt; --skillmt: 2pt; --rowmt: 0pt; }
