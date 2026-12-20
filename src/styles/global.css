@@ -59,7 +59,7 @@ h1 em { font-style: italic; }
 /* Section and footer rules start where the text starts, not at the container's padding edge */
 .section::before, .colophon::before { content: ''; position: absolute; top: 0; left: var(--pad, 0); right: var(--pad, 0); border-top: 1px solid var(--rule); }
 .section > .sh { margin-bottom: 2rem; }
-.display { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.15; letter-spacing: -.012em; max-width: 24ch; }
+.display { font-weight: 400; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.15; letter-spacing: -.012em; max-width: 24ch; }
 #contact { min-height: 60vh; }
 
 /* entries: org label, serif title, meta, muted note */
