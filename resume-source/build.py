@@ -17,7 +17,7 @@ GAP = '\u2003\u2003'
 C = json.loads((HERE / f'content-{VARIANT}.json').read_text())
 
 def row(left, place, when):
-    return f'<div class="row"><span class="l">{left}</span><span class="r">{md(place)}{GAP}{md(when)}</span></div>'
+    return f'<div class="row"><span class="l">{left}</span><span class="r">{md(place)}\u2003<span class="wh">{md(when)}</span></span></div>'
 
 parts = []
 c = C['contact']

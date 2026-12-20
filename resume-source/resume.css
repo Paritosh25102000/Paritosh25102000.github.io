@@ -18,6 +18,7 @@ h2 { font-weight: 600; font-size: 11pt; line-height: 13pt; text-transform: upper
      border-bottom: .75pt solid #333; padding-bottom: var(--h2pb, 1pt); margin: var(--h2mt, 6pt) 0 var(--h2mb, 3pt); }
 .row { display: flex; white-space: pre; justify-content: space-between; gap: 12pt; margin-top: var(--rowmt, 2pt); white-space: nowrap; }
 .row .r { font-weight: 500; }
+.row .wh { display: inline-block; width: 96pt; text-align: right; }
 .job + .job { margin-top: var(--jobgap, 3.3pt); }
 ul { padding-left: 12.8pt; margin-top: var(--ulmt, .7pt); }
 .proj { margin-top: var(--projmt, 2.3pt); }
