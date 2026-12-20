@@ -5,28 +5,28 @@
     "Boston, MA",
     "[857-605-1174](tel:+18576051174)",
     "[raikarparitosh@gmail.com](mailto:raikarparitosh@gmail.com)",
-    "[linkedin.com/in/paritoshraikar](https://www.linkedin.com/in/paritoshraikar)",
-    "[github.com/Paritosh25102000](https://github.com/Paritosh25102000)",
-    "[paritosh25102000.github.io](https://paritosh25102000.github.io)"
+    "[LinkedIn](https://www.linkedin.com/in/paritoshraikar/)",
+    "[GitHub](https://github.com/Paritosh25102000)",
+    "[Portfolio](https://paritosh25102000.github.io/)"
   ],
   "education": [
     {
       "school": "**[BABSON COLLEGE](https://www.babson.edu/)**",
-      "degree": "Master of Science in Business Analytics",
+      "degree": "MS, Business Analytics",
       "gpa": "GPA: 3.84/4.00",
       "place": "Boston, MA",
       "when": "Aug 2025 - Dec 2026"
     },
     {
-      "school": "**CHRIST UNIVERSITY**",
-      "degree": "Master of Science in Data Science",
+      "school": "**[CHRIST UNIVERSITY](https://www.christuniversity.in/)**",
+      "degree": "MS, Data Science",
       "gpa": "GPA: 3.49/4.00",
       "place": "India",
       "when": "Aug 2021 - May 2023"
     },
     {
-      "school": "**FERGUSSON COLLEGE**",
-      "degree": "Bachelor of Science in Statistics",
+      "school": "**[FERGUSSON COLLEGE](https://www.fergusson.edu/)**",
+      "degree": "BS, Statistics",
       "gpa": "GPA: 9.29/10.00",
       "place": "India",
       "when": "Jun 2018 - May 2021"
@@ -40,18 +40,18 @@
       "place": "Boston, MA",
       "when": "Sep 2026 - Present",
       "bullets": [
-        "Built a **3**-agent n8n workflow (scraper, brand voice, compliance) automating weekly content for **3** clean energy verticals.",
-        "Automated outbound prospecting in Clay, so reps get enriched, personalized prospect lists without manual research."
+        "Built a **3**-agent n8n content workflow (scraper, brand voice, compliance) for **3** clean energy verticals.",
+        "Automated prospecting in Clay: reps get enriched, personalized prospect lists without manual research."
       ]
     },
     {
       "org": "**[TECHNOLOGY INNOVATION STUDIO](https://tins.world/)**",
-      "about": "(TINS, an AI venture studio)",
+      "about": "(AI venture studio)",
       "role": "AI Fellow",
       "place": "Cambridge, MA",
       "when": "May 2026 - Aug 2026",
       "bullets": [
-        "Assessed data quality, lineage, and architecture of **8+** early-stage AI products; my reports informed **6** investment decisions.",
+        "Assessed data quality and architecture of **8+** early-stage AI products; reports informed **6** investment decisions.",
         "Built portfolio-monitoring and investor-memo agents to support fundraising and investor outreach.",
         "Led workshops on AI governance and data provenance for the studio’s portfolio companies."
       ]
@@ -63,44 +63,42 @@
       "place": "Boston, MA",
       "when": "Feb 2026 - Sep 2026",
       "bullets": [
-        "Benchmarked **15+** agents on accuracy, reliability, and attention to detail, lifting policy-query retrieval accuracy by **34%**.",
-        "Implemented Model Context Protocol (MCP) on Microsoft Copilot and Azure, loading **12+** policy documents into a queryable DB.",
+        "Benchmarked **15+** agents on accuracy and reliability, lifting policy-query retrieval accuracy by **34%**.",
+        "Implemented MCP on Microsoft Copilot and Azure, loading **12+** policy documents into a queryable DB.",
         "Cut policy-resolution time by **22%**, enabling non-technical staff to self-serve credit transfers without escalation."
       ]
     },
     {
-      "org": "**[SPICYROCKET](https://www.linkedin.com/company/spicyrocketventure/about/)**",
-      "about": "(Boutique European consultancy for India market entry)",
+      "org": "**[SPICYROCKET](https://www.linkedin.com/company/spicyrocketventure/home/)**",
+      "about": "(European consultancy for India entry)",
       "role": "Consultant",
       "place": "Remote",
       "when": "Jun 2024 - Aug 2025",
       "bullets": [
-        "Built data models and India-entry market sizing for European clients, contributing to **18%** market share in a client’s target market.",
+        "Built India-entry market sizing for European clients, contributing to one client’s **18%** share of its target market.",
         "Built **8+** Python and R statistical models and self-service tools, improving prediction accuracy by **17%**."
       ]
     },
     {
-      "org": "**[MAKER’S NEST PVT LTD](https://www.makersnests.com/)**",
-      "about": "(Low-cost voice prosthesis startup)",
+      "org": "**[MAKER’S NEST](https://www.makersnests.com/)**",
+      "about": "(Voice prosthesis startup)",
       "role": "Founder’s Office Associate",
       "place": "Remote",
       "when": "Jun 2023 - May 2024",
       "bullets": [
         "Wrote **12+** research reports that shaped **7+** product decisions on the roadmaps of **4** flagship medical devices.",
-        "Ran interviews and literature reviews that informed clinical decisions.",
         "Improved customer engagement by **34%** in **8** months through funnel analysis and go-to-market changes."
       ]
     },
     {
       "org": "**[IHX PRIVATE LTD](https://www.ihx.in/)**",
-      "about": "(Healthcare claims MedTech startup)",
+      "about": "(Healthcare claims startup)",
       "role": "Intern Data Scientist",
       "place": "Remote",
       "when": "Jan 2023 - May 2023",
       "bullets": [
-        "Re-engineered a healthcare claims data pipeline, reducing processing time by **20%** across financial and clinical datasets.",
-        "Wrote SQL queries on claims data to feed Power BI and Tableau dashboards tracking operational and financial KPIs.",
-        "Set up data quality checks that caught and fixed **40+** pipeline defects, and wrote the team’s QA protocol."
+        "Re-engineered a healthcare claims pipeline, cutting processing time by **20%** across financial and clinical data.",
+        "Wrote SQL on claims data feeding Power BI and Tableau dashboards for operational and financial KPIs."
       ]
     }
   ],
@@ -108,12 +106,12 @@
     [
       "**[Climate-Tech RAG Evaluation](https://paritosh25102000.github.io/rag-eval)**",
       "[GitHub](https://github.com/Paritosh25102000/climate-rag-eval)",
-      "Benchmarked a fully local RAG pipeline (Ollama) on a **50**-question power-market gold set: **98%** retrieval recall, **89%** accuracy from a 2B model in under a second, and no hallucinated answers."
+      "Benchmarked a local RAG pipeline (Ollama) on a **50**-question gold set: **98%** retrieval recall, **89%** accuracy from a 2B model, no hallucinated answers."
     ],
     [
       "**[Hospital Readmission Context Board](https://readmission-board.streamlit.app/)**",
       "[GitHub](https://github.com/Paritosh25102000/readmission-board)",
-      "Flags hospitals with worse-than-expected readmissions (CMS HRRP, CDC SVI). NL-to-SQL with a **43**-task eval suite (**12** must-refuse cases) graded on result rows, with pass^k across repeated runs."
+      "Flags hospitals with worse-than-expected readmissions (CMS HRRP, CDC SVI). NL-to-SQL with a **43**-task eval suite (**12** must-refuse) graded on result rows."
     ],
     [
       "**[County Climate-Health Explorer](https://climate-health-explorer.streamlit.app/)**",
@@ -126,7 +124,7 @@
     ],
     [
       "**Admissions AI Agent**",
-      "Built a GenAI agent for admissions questions (Microsoft Copilot + LangChain, RAG) with MCP on Azure. _Built under contract for Babson; code confidential._"
+      "GenAI agent (Copilot + LangChain, RAG, MCP on Azure). _Babson contract; code confidential._"
     ]
   ],
   "positions": [
@@ -135,14 +133,14 @@
       "role": "Founder (Proof of Concept, Part-time)",
       "place": "India",
       "when": "Apr 2025 - Sep 2025",
-      "desc": "Tested demand for candid, alumni-led college advice: collected **30+** alumni stories and published **16** on a prototype site."
+      "desc": "Collected **30+** alumni stories on college choice and published **16** on a prototype site."
     },
     {
       "org": "**[BABSON COLLEGE](https://www.babson.edu/)**",
       "role": "Research Assistant (On-Campus)",
       "place": "Boston, MA",
       "when": "Jan 2026 - May 2026",
-      "desc": "Researched GenAI, collective intelligence, and workforce readiness under [Prof. Nada Hashmi](https://scholar.google.com/citations?user=V2nkZ5IAAAAJ&hl=en)."
+      "desc": "GenAI, collective intelligence, and workforce readiness, under [Prof. Nada Hashmi](https://scholar.google.com/citations?user=V2nkZ5IAAAAJ&hl=en)."
     }
   ],
   "skills": [
