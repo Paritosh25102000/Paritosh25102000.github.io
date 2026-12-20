@@ -122,7 +122,7 @@ export const experience = [
     url: 'https://resurety.com',
     when: 'Sep 2026 - present',
     place: 'Boston, MA',
-    note: 'Built a 3-agent n8n workflow automating weekly content for three clean energy verticals, and automated outbound prospecting in Clay.',
+    note: 'Built a 3-agent n8n content workflow that has published 15 posts across three clean energy verticals, with a compliance agent that saves 22 hours a week, and enriched 2,000 prospects through automated prospecting in Clay.',
   },
   {
     role: 'AI Fellow',
