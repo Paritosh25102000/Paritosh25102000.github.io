@@ -159,7 +159,7 @@ export const experience = [
   {
     role: 'Consultant',
     org: 'SpicyRocket',
-    url: 'https://spicyrocket.in/',
+    url: 'https://www.linkedin.com/company/spicyrocketventure/home/',
     when: 'Jun 2024 - Aug 2025',
     place: 'Remote',
     note: 'Built data models, market-sizing, and self-service analytics for European clients entering India, work that contributed to 18% market share capture in a target market.',
