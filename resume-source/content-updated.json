@@ -12,22 +12,22 @@
   "education": [
     {
       "school": "**[BABSON COLLEGE](https://www.babson.edu/)**",
-      "degree": "MS, Business Analytics",
-      "gpa": "GPA: 3.84/4.00",
+      "degree": "MS in Business Analytics",
+      "gpa": "GPA 3.84/4.00",
       "place": "Boston, MA",
       "when": "Aug 2025 - Dec 2026"
     },
     {
       "school": "**[CHRIST UNIVERSITY](https://www.christuniversity.in/)**",
-      "degree": "MS, Data Science",
-      "gpa": "GPA: 3.49/4.00",
+      "degree": "MS in Data Science",
+      "gpa": "GPA 3.49/4.00",
       "place": "India",
       "when": "Aug 2021 - May 2023"
     },
     {
       "school": "**[FERGUSSON COLLEGE](https://www.fergusson.edu/)**",
-      "degree": "BS, Statistics",
-      "gpa": "GPA: 9.29/10.00",
+      "degree": "BS in Statistics",
+      "gpa": "GPA 9.29/10.00",
       "place": "India",
       "when": "Jun 2018 - May 2021"
     }

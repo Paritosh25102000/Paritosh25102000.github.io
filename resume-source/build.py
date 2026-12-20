@@ -12,30 +12,30 @@ def md(s):
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
     s = re.sub(r'(?<![\w/])_(.+?)_(?![\w])', r'<i>\1</i>', s)
     return s
-SEP = '<span class="sep">|</span>'
+GAP = '<span class="gap"></span>'
 
 C = json.loads((HERE / f'content-{VARIANT}.json').read_text())
 
 def row(left, place, when):
-    return f'<div class="row"><span class="l">{left}</span><span class="r">{md(place)} {SEP} {md(when)}</span></div>'
+    return f'<div class="row"><span class="l">{left}</span><span class="r">{md(place)}{GAP}{md(when)}</span></div>'
 
 parts = []
 c = C['contact']
 parts.append(f'<h1>{md(C["name"])}</h1>')
-parts.append('<p class="contact">' + f' {SEP} '.join(md(x) for x in c) + '</p>')
+parts.append('<p class="contact">' + GAP.join(md(x) for x in c) + '</p>')
 parts.append('<h2>Education</h2>')
 for e in C['education']:
-    parts.append(row(f'{md(e["school"])}, {md(e["degree"])} {SEP} {md(e["gpa"])}', e['place'], e['when']))
+    parts.append(row(f'{md(e["school"])}, {md(e["degree"])}, {md(e["gpa"])}', e['place'], e['when']))
 parts.append('<h2>Experience</h2>')
 for j in C['experience']:
-    left = f'{md(j["org"])}' + (f' <i>{md(j["about"])}</i>' if j.get('about') else '') + f' {SEP} <span class="m">{md(j["role"])}</span>'
+    left = f'{md(j["org"])}' + (f' <i>{md(j["about"])}</i>' if j.get('about') else '') + f', <span class="m">{md(j["role"])}</span>'
     parts.append('<div class="job">' + row(left, j['place'], j['when']) + '<ul>' + ''.join(f'<li>{md(b)}</li>' for b in j['bullets']) + '</ul></div>')
 parts.append('<h2>Projects</h2>')
 for p in C['projects']:
-    parts.append(f'<p class="proj">{f" {SEP} ".join(md(x) for x in p)}</p>')
+    parts.append(f'<p class="proj">{md(p[0])} ({md(p[1])}): {md(p[2])}</p>' if len(p) == 3 else f'<p class="proj">{md(p[0])}: {md(p[1])}</p>')
 parts.append('<h2>Positions of Responsibility</h2>')
 for j in C['positions']:
-    left = f'{md(j["org"])} {SEP} <span class="m">{md(j["role"])}</span>'
+    left = f'{md(j["org"])}, <span class="m">{md(j["role"])}</span>'
     parts.append('<div class="pos">' + row(left, j['place'], j['when']) + f'<p class="desc">{md(j["desc"])}</p></div>')
 parts.append('<h2>Skills</h2>')
 for k, v in C['skills']:
