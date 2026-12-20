@@ -105,18 +105,15 @@
   ],
   "projects": [
     [
-      "**[Climate-Tech RAG Evaluation](https://paritosh25102000.github.io/rag-eval)**",
-      "[GitHub](https://github.com/Paritosh25102000/climate-rag-eval)",
+      "**[Climate-Tech RAG Evaluation](https://github.com/Paritosh25102000/climate-rag-eval)**",
       "Benchmarked a local RAG pipeline (Ollama) on a **50**-question gold set: **98%** retrieval recall, **89%** accuracy from a 2B model, no hallucinated answers."
     ],
     [
-      "**[Hospital Readmission Context Board](https://readmission-board.streamlit.app/)**",
-      "[GitHub](https://github.com/Paritosh25102000/readmission-board)",
+      "**[Hospital Readmission Context Board](https://github.com/Paritosh25102000/readmission-board)**",
       "Flags hospitals with worse-than-expected readmissions (CMS HRRP, CDC SVI). NL-to-SQL with a **43**-task eval suite (**12** must-refuse) graded on result rows."
     ],
     [
-      "**[County Climate-Health Explorer](https://climate-health-explorer.streamlit.app/)**",
-      "[GitHub](https://github.com/Paritosh25102000/climate-health-explorer)",
+      "**[County Climate-Health Explorer](https://github.com/Paritosh25102000/climate-health-explorer)**",
       "Massachusetts county explorer of EPA AQI, NOAA heat and CDC asthma/COPD, 2018-2024. NL-to-SQL with a **40**-task eval suite built around the data’s traps."
     ],
     [
