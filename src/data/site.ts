@@ -8,9 +8,9 @@ export const isPlaceholder = (v: string) => v.trim().startsWith('[');
 export const site = {
   name: 'Paritosh Raikar',
   location: 'Boston, MA',
-  title: 'Paritosh Raikar · AI solutions analyst',
+  title: 'Paritosh Raikar · Applied AI',
   description:
-    'Paritosh Raikar works in applied AI and analytics. Based in Boston, finishing an MS in Business Analytics at Babson College, and writing Unsupervised, a bi-weekly newsletter on practical AI.',
+    'Paritosh Raikar makes data and AI trustworthy enough that people can act on them. Based in Boston, finishing an MS in Business Analytics at Babson College, and writing Unsupervised, a bi-weekly newsletter on practical AI.',
   ogImage: '/og.png',
 };
 
@@ -22,31 +22,63 @@ export const contact = {
 
 // Inline links: [text](href). Root-relative hrefs get the site base prepended at render time.
 export const hero = {
-  variants: [
-    {
-      label: 'Anyone',
-      lede: 'I build AI tools on real data, and the evals that show whether they work.',
-      text: [
-        'I’m an AI Marketing Intern at [Resurety](https://resurety.com), a climate tech company in Boston, and this summer I was an AI fellow at [Technology Innovation Studio](https://tins.world) (TINS), advising early-stage founders. Before that I consulted for European firms on India entry and held founder’s office roles at MedTech startups. I’ve also researched AI maturity models with [Professor Nada Hashmi](https://nadahashmi.com) and built agentic RAG through the AI innovation fellowship at the [C. Dean Metropoulos Institute](https://www.babson.edu/c-dean-metropoulos-institute-for-technology-and-entrepreneurship/).',
-        'I write [Unsupervised](/writing), a bi-weekly newsletter on practical AI. [What I’ve built](#projects) is below, and here’s my [resume](' + contact.resume + ').',
-      ],
-    },
-    {
-      label: 'Recruiters',
-      lede: 'Open to roles in applied AI and analytics.',
-      text: [
-        'I work in applied AI and analytics: AI solutions analyst first, and also data analyst, business analyst and founder’s office. I’m in Boston, finishing an MS in Business Analytics at [Babson College](https://www.babson.edu/). Here’s my [resume](' + contact.resume + '), or [email me](mailto:' + contact.email + ').',
-      ],
-    },
-    {
-      label: 'Founders',
-      lede: 'I like working close to the problem, with early-stage teams.',
-      text: [
-        'I’ve worked in a founder’s office at [Maker’s Nest](https://www.makersnests.com/), built portfolio-monitoring and investor-memo agents at [Technology Innovation Studio](https://tins.world) (TINS), and automated content and outbound prospecting with n8n and Clay at [Resurety](https://resurety.com). Have a look at the [projects](#projects), or [email me](mailto:' + contact.email + ').',
-      ],
-    },
+  lede: 'I make data and AI trustworthy enough that people can act on them.',
+  story: [
+    'I started in statistics, and my first job was making healthcare claims data right before anyone used it. Since then the tools have changed, from spreadsheets to models to AI agents, but the question I keep coming back to hasn’t: can someone act on this? Today the answer depends on evals, the tests that show when AI is wrong.',
+    'I’m in Boston, finishing an MS in Business Analytics at [Babson College](https://www.babson.edu/). I’m looking for a forward-deployed role: sitting with a team, building the AI they need, and proving it works.',
   ],
+  newsletter: 'I also write [Unsupervised](/writing), a bi-weekly newsletter of interviews with people building AI. Ten editions so far, read by about 2,600 subscribers.',
 };
+
+export type StoryItem = { kind: 'job' | 'study'; org: string; url?: string; role: string; when: string; place: string; note?: string };
+export type Chapter = { n: string; years: string; title: string; story: string[]; items: StoryItem[] };
+
+export const chapters: Chapter[] = [
+  {
+    n: '01',
+    years: '2018 – 2023',
+    title: 'Get the data right',
+    story: [
+      'I came to data through statistics: a bachelor’s at Fergusson College in Pune, then a master’s in data science at Christ University in Bengaluru. My first job, an internship at IHX, was rebuilding a healthcare claims pipeline. It ran 20% faster afterwards, and the checks I added caught 40+ defects before anyone used the data.',
+      'That became a habit: before anyone acts on a number, make sure it’s right.',
+    ],
+    items: [
+      { kind: 'job', org: 'IHX', url: 'https://www.ihx.in/', role: 'Intern Data Scientist', when: 'Jan 2023 - May 2023', place: 'Bengaluru, India', note: 'Rebuilt a healthcare claims pipeline: 20% faster, 40+ data defects caught.' },
+      { kind: 'study', org: 'Christ University', url: 'https://www.christuniversity.in/', role: 'MS, Data Science', when: '2021 - 2023', place: 'Bengaluru, India' },
+      { kind: 'study', org: 'Fergusson College', url: 'https://www.fergusson.edu/', role: 'BS, Statistics', when: '2018 - 2021', place: 'Pune, India' },
+    ],
+  },
+  {
+    n: '02',
+    years: '2023 – 2025',
+    title: 'Make it change a decision',
+    story: [
+      'Correct data is only useful if it changes what someone does. In the founder’s office at Maker’s Nest, a voice prosthesis startup, I wrote the research behind product decisions and the funnel analysis behind a 34% lift in customer engagement. At SpicyRocket I built market sizing and self-service tools for European companies entering India, the kind non-technical teams could use without me in the room.',
+      'In 2025 I started Aluminati to test an idea before building it: do students want honest advice from alumni? We published 16 alumni stories first. The project later grew into Unsupervised, my newsletter on AI.',
+    ],
+    items: [
+      { kind: 'job', org: 'Aluminati', url: 'https://paritosh25102000.github.io/aluminati-site/', role: 'Founder', when: 'Apr 2025 - Present', place: 'Mumbai, India', note: 'Published 16 alumni college stories, then launched [Unsupervised](https://www.linkedin.com/newsletters/unsupervised-7388584880336560129/) in October 2025: 10 editions, 2,600 subscribers.' },
+      { kind: 'job', org: 'SpicyRocket', url: 'https://www.linkedin.com/company/spicyrocketventure/home/', role: 'Consultant', when: 'Jun 2024 - Aug 2025', place: 'Pune, India', note: 'India-entry market sizing for European clients, contributing to one client’s 18% share of its target market; 8+ models and self-service tools.' },
+      { kind: 'job', org: 'Maker’s Nest', url: 'https://www.makersnests.com/', role: 'Founder’s Office Associate', when: 'Jun 2023 - May 2024', place: 'Bengaluru, India', note: '12+ research reports that shaped 7+ product decisions; customer engagement up 34% in 8 months.' },
+    ],
+  },
+  {
+    n: '03',
+    years: '2025 – now',
+    title: 'Make the AI prove itself',
+    story: [
+      'In 2025 I moved to Boston for a master’s in business analytics at Babson, and AI arrived in exactly the kind of work I’d been doing. The question carried over: if people are going to act on what AI says, something has to check it.',
+      'At Babson’s Metropoulos Institute I benchmarked 15+ agents and put MCP on Microsoft Copilot, lifting retrieval accuracy on policy questions by 34%. At Technology Innovation Studio I reviewed the data and architecture behind 8+ AI products for 6 investment decisions. At Resurety I run a three-agent content workflow whose compliance agent saves 22 hours a week. And in my own projects, every tool comes with the eval that shows whether it works.',
+    ],
+    items: [
+      { kind: 'job', org: 'Resurety', url: 'https://resurety.com/', role: 'AI Marketing Intern', when: 'Sep 2026 - Present', place: 'Boston, MA', note: 'Three-agent n8n workflow: 15 posts published, 22 hours a week saved by its compliance agent; 2,000 prospects enriched in Clay.' },
+      { kind: 'job', org: 'Technology Innovation Studio', url: 'https://tins.world/', role: 'AI Fellow', when: 'May 2026 - Aug 2026', place: 'Cambridge, MA', note: 'Reviewed data quality and architecture of 8+ early-stage AI products, informing 6 investment decisions.' },
+      { kind: 'job', org: 'C. Dean Metropoulos Institute, Babson', url: 'https://www.babson.edu/c-dean-metropoulos-institute-for-technology-and-entrepreneurship/', role: 'AI Innovation Fellow', when: 'Feb 2026 - Sep 2026', place: 'Boston, MA', note: 'Benchmarked 15+ agents; MCP on Microsoft Copilot and Azure lifted policy-query retrieval accuracy 34% and cut resolution time 22%.' },
+      { kind: 'job', org: 'Babson College', url: 'https://www.babson.edu/', role: 'Research Assistant', when: 'Jan 2026 - May 2026', place: 'Boston, MA', note: 'Researched GenAI, collective intelligence, and workforce readiness with [Prof. Nada Hashmi](https://nadahashmi.com).' },
+      { kind: 'study', org: 'Babson College', url: 'https://www.babson.edu/', role: 'MS, Business Analytics', when: '2025 - 2026', place: 'Boston, MA' },
+    ],
+  },
+];
 
 export type Project = {
   title: string;
@@ -103,15 +135,6 @@ export const projects: Project[] = [
     stack: ['Python', 'XGBoost', 'SHAP', 'Streamlit', 'LLMs', 'LLM evaluation'],
     link: 'https://github.com/Paritosh25102000/Smart-SAR',
     highlight: '11 code checks · LLM judge on 60 labelled reports',
-  },
-  {
-    title: 'Admissions AI Agent',
-    year: '',
-    role: '',
-    summary:
-      'Built a GenAI agent for admissions questions (Microsoft Copilot + LangChain, RAG) with MCP on Azure. Built under contract for [Babson](https://www.babson.edu/); code confidential.',
-    stack: ['Microsoft Copilot', 'LangChain', 'RAG', 'MCP', 'Azure'],
-    link: '',
   },
 ];
 

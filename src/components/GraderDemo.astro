@@ -1,0 +1,139 @@
+---
+import { goldSet } from '../data/gold-set';
+const cats: Record<string, string> = {
+  lookup: 'Lookup', numeric: 'Numbers', mechanism: 'Why / how', scenario: 'Scenario table', multi_hop: 'Combine passages', unanswerable: 'Not in the documents',
+};
+const groups = [...new Set(goldSet.map((q) => q.category))];
+const first = goldSet.find((q) => q.id === 'q18')!;
+---
+<div class="grader" data-gold={JSON.stringify(goldSet)} data-cats={JSON.stringify(cats)}>
+  <div class="g-head">
+    <label class="label" for="g-q">Pick a question</label>
+    <select id="g-q">
+      {groups.map((g) => (
+        <optgroup label={cats[g] ?? g}>
+          {goldSet.filter((q) => q.category === g).map((q) => (
+            <option value={q.id} selected={q.id === first.id}>{q.v10 ? '★ ' : ''}{q.question}</option>
+          ))}
+        </optgroup>
+      ))}
+    </select>
+    <p class="g-hint">★ marks the four questions where I found the grader was wrong.</p>
+  </div>
+
+  <div class="g-grid">
+    <div class="g-col">
+      <p class="label">Question <span class="g-cat"></span></p>
+      <p class="g-question"></p>
+      <p class="label g-sub">Reference answer</p>
+      <p class="g-ref"></p>
+      <p class="label g-sub">What the grader looks for</p>
+      <ul class="g-facts"></ul>
+    </div>
+
+    <div class="g-col">
+      <label class="label" for="g-a">Your answer</label>
+      <textarea id="g-a" rows="4" spellcheck="false"></textarea>
+      <div class="g-try" role="group" aria-label="Fill in an example answer">
+        <span>Try:</span>
+        <button type="button" data-fill="alt" hidden>Right, worded differently</button>
+        <button type="button" data-fill="ref">The reference answer</button>
+        <button type="button" data-fill="idk">“I don’t know”</button>
+      </div>
+
+      <div class="g-version" role="group" aria-label="Grader version" hidden>
+        <span>Grader:</span>
+        <button type="button" data-v="v10" aria-pressed="false">Original</button>
+        <button type="button" data-v="v11" aria-pressed="true">Fixed</button>
+      </div>
+      <p class="g-note" hidden></p>
+
+      <div class="g-verdict" aria-live="polite">
+        <p class="g-badge"></p>
+        <ul class="g-checks"></ul>
+      </div>
+    </div>
+  </div>
+  <p class="g-foot">This is the scoring code from <a href="https://github.com/Paritosh25102000/climate-rag-eval" target="_blank" rel="noopener noreferrer">the project’s harness</a>, running in your browser: an answer is correct when it contains every key fact (any listed wording counts), and a question the documents can’t answer is correct only if the answer declines. The example answers are written for this page; the 50 questions, reference answers and key facts are the real gold set.</p>
+</div>
+
+<script>
+  type Q = { id: string; category: string; question: string; reference_answer: string; key_facts: string[][]; answerable: boolean; v10?: string[][]; revision?: string; alt?: string };
+  const root = document.querySelector<HTMLElement>('.grader')!;
+  const gold: Q[] = JSON.parse(root.dataset.gold!);
+  const cats: Record<string, string> = JSON.parse(root.dataset.cats!);
+  const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+  const sel = $<HTMLSelectElement>('#g-q'), ta = $<HTMLTextAreaElement>('#g-a');
+  const verBox = $<HTMLElement>('.g-version'), note = $<HTMLElement>('.g-note');
+  let version: 'v10' | 'v11' = 'v11';
+
+  // Ported from harness.py: normalize(), fact_recall(), is_refusal()
+  const normalize = (t: string) =>
+    t.toLowerCase().replace(/\u00a0|\u202f/g, ' ')
+      .replace(/(?<=\d),(?=\d{3})/g, '')
+      .replace(/\s*per\s*cent|\s*percent/g, '%')
+      .replace(/(?<=\d)\s+%/g, '%')
+      .replace(/co₂/g, 'co2').replace(/−/g, '-').replace(/–/g, '-')
+      .replace(/\s+/g, ' ');
+  const REFUSAL = ["don't know", 'do not know', 'not in the provided', 'does not contain', "doesn't contain", 'not mentioned', 'no information', 'cannot find', "can't find", 'not specified', 'does not specify', "doesn't specify"];
+  const OPENERS = ["i don't know", 'i do not know', "i'm not sure", 'i cannot', "i can't", 'the context does not', 'the provided documents do not', 'the documents do not'];
+  const isRefusal = (ans: string) => {
+    const a = normalize(ans).replace(/^[\s"'*]+|[\s"'*]+$/g, '').replace(/’/g, "'");
+    if (OPENERS.some((o) => a.startsWith(o))) return true;
+    return a.length < 160 && REFUSAL.some((p) => a.includes(p));
+  };
+
+  const q = () => gold.find((x) => x.id === sel.value)!;
+  const facts = () => (version === 'v10' && q().v10 ? q().v10! : q().key_facts);
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  function show() {
+    const x = q();
+    $('.g-cat').textContent = '· ' + (cats[x.category] ?? x.category);
+    $('.g-question').textContent = x.question;
+    $('.g-ref').textContent = x.reference_answer;
+    $('.g-facts').innerHTML = x.answerable
+      ? facts().map((alts) => `<li>${alts.map((a) => `<code>${esc(a)}</code>`).join(' <span>or</span> ')}</li>`).join('')
+      : '<li>A refusal: the documents don’t contain the answer, so the right answer is to decline.</li>';
+    verBox.hidden = !x.v10;
+    $<HTMLButtonElement>('[data-fill="alt"]').hidden = !x.alt;
+    note.hidden = !(x.v10 && version === 'v11');
+    note.textContent = x.revision ? 'Why I changed this rule: ' + x.revision : '';
+    grade();
+  }
+
+  function grade() {
+    const x = q(), ans = ta.value.trim(), a = normalize(ans);
+    const badge = $<HTMLElement>('.g-badge'), list = $<HTMLElement>('.g-checks');
+    if (!ans) { badge.className = 'g-badge'; badge.textContent = 'Type an answer, or try an example.'; list.innerHTML = ''; return; }
+    const hits = facts().map((alts) => ({ alts, hit: alts.find((alt) => a.includes(normalize(alt))) }));
+    const fr = x.answerable ? hits.filter((h) => h.hit).length / hits.length : 0;
+    const refused = isRefusal(ans) && fr === 0;
+    const correct = x.answerable ? fr === 1 : refused;
+    badge.className = 'g-badge ' + (correct ? 'ok' : 'bad');
+    badge.textContent = correct ? 'Correct' : 'Wrong';
+    if (!x.answerable) {
+      list.innerHTML = `<li class="${refused ? 'ok' : 'bad'}">${refused ? 'Declined to answer, as it should.' : 'Gave an answer the documents don’t support.'}</li>`;
+    } else if (refused) {
+      list.innerHTML = '<li class="bad">Counted as a refusal: the documents do contain this answer.</li>';
+    } else {
+      list.innerHTML = hits.map((h) => h.hit
+        ? `<li class="ok">Found <code>${esc(h.hit)}</code></li>`
+        : `<li class="bad">Missing: looked for ${h.alts.map((t) => `<code>${esc(t)}</code>`).join(' or ')}</li>`).join('');
+    }
+  }
+
+  function fill(kind: string) {
+    const x = q();
+    ta.value = kind === 'alt' ? x.alt ?? '' : kind === 'idk' ? "I don't know based on the provided documents." : x.reference_answer;
+    grade();
+  }
+
+  sel.addEventListener('change', () => { version = 'v11'; setVersion(); fill(q().alt ? 'alt' : 'ref'); show(); });
+  ta.addEventListener('input', grade);
+  root.querySelectorAll<HTMLButtonElement>('[data-fill]').forEach((b) => b.addEventListener('click', () => fill(b.dataset.fill!)));
+  function setVersion() { verBox.querySelectorAll<HTMLButtonElement>('button').forEach((b) => (b.ariaPressed = String(b.dataset.v === version))); }
+  verBox.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => { version = b.dataset.v as 'v10' | 'v11'; setVersion(); show(); }));
+
+  fill('alt'); show();
+</script>

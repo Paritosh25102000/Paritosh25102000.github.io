@@ -50,12 +50,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .hero { padding-block: clamp(3rem, 8vw, 6rem) clamp(3rem, 7vw, 5rem); }
 h1 { font-weight: 400; font-size: clamp(3.5rem, 9vw, 9rem); line-height: .95; letter-spacing: -.03em; margin: .75rem 0 0; text-wrap: balance; }
 h1 em { font-style: italic; }
-.aud { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; margin-top: clamp(1.75rem, 4vw, 3rem); font-family: var(--sans); font-size: .875rem; color: var(--muted); }
-.aud[hidden] { display: none; }
-.aud button { font: inherit; color: inherit; background: none; border: 0; padding: .35rem 0; cursor: pointer; }
-.aud button:hover { color: var(--accent); }
-.aud button[aria-pressed='true'] { color: var(--ink); text-decoration: underline; text-underline-offset: .3em; }
-.vars { margin-top: 1rem; transition: opacity .15s; }
 .prose { max-width: 34em; }
 .prose p + p { margin-top: 1em; }
 .prose .lede { font-style: italic; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.15; letter-spacing: -.012em; margin-bottom: 1.25rem; text-wrap: balance; }
@@ -101,6 +95,62 @@ h1 em { font-style: italic; }
 .card-links a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card.is-link:hover { transform: none; } }
 
+/* hero story, links and newsletter strip */
+.hero-story { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.hero-links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1.5rem !important; font-family: var(--sans); font-size: .95rem; }
+.prose .hero-links a { font-weight: 500; font-style: normal; text-decoration-thickness: 1px; text-decoration-color: var(--rule); }
+.prose .hero-links a:hover { text-decoration-color: currentColor; }
+.newsletter-strip { margin-top: 2rem; padding: .2rem 0 .2rem 1rem; border-left: 2px solid var(--accent); max-width: 34em; font-size: 1.0625rem; line-height: 1.5; color: var(--muted); }
+.newsletter-strip .label { margin-bottom: .3rem; }
+.newsletter-strip a { color: var(--ink); font-style: italic; }
+.sec-intro { margin-bottom: 2.25rem; }
+
+/* grader demo */
+.grader { margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.1rem, 2.5vw, 1.75rem); border: 1px solid var(--rule); border-radius: 8px; background: color-mix(in srgb, var(--ink) 3%, transparent); }
+.grader .label { display: block; margin-bottom: .45rem; }
+.g-head select { width: 100%; font: inherit; font-family: var(--sans); font-size: .95rem; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: .6rem .7rem; }
+.g-head select:focus-visible, .grader textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.g-hint { font-family: var(--sans); font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+.g-grid { display: grid; gap: 1.75rem; margin-top: 1.75rem; }
+@media (min-width: 52rem) { .g-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+.g-question { font-size: 1.3rem; line-height: 1.3; }
+.g-sub { margin-top: 1.25rem; }
+.g-ref { font-size: 1rem; color: var(--muted); }
+.g-facts li { font-family: var(--sans); font-size: .85rem; color: var(--muted); margin-top: .35rem; }
+.grader code { font-family: var(--mono); font-size: .8rem; color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); border-radius: 4px; padding: .05rem .35rem; }
+.grader textarea { width: 100%; font: inherit; font-size: 1.05rem; line-height: 1.45; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: .7rem .8rem; resize: vertical; }
+.g-try, .g-version { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .75rem; font-family: var(--sans); font-size: .8rem; color: var(--muted); }
+.g-try[hidden], .g-version[hidden], .g-try button[hidden] { display: none; }
+.g-try button, .g-version button { font: inherit; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .28rem .75rem; cursor: pointer; }
+.g-try button:hover, .g-version button:hover { border-color: var(--accent); color: var(--accent); }
+.g-version button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.g-note { font-family: var(--sans); font-size: .82rem; line-height: 1.5; color: var(--muted); margin-top: .7rem; }
+.g-verdict { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.g-badge { font-size: 1.6rem; line-height: 1.1; }
+.g-badge.ok { color: #8fd3b0; }
+.g-badge.bad { color: var(--accent); }
+.g-checks li { font-family: var(--sans); font-size: .85rem; margin-top: .4rem; color: var(--muted); }
+.g-checks li.ok::before { content: '✓  '; color: #8fd3b0; }
+.g-checks li.bad::before { content: '✗  '; color: var(--accent); }
+.g-foot { font-family: var(--sans); font-size: .78rem; line-height: 1.55; color: var(--muted); margin-top: 1.75rem; max-width: 60em; }
+
+/* story chapters */
+.chapters { counter-reset: none; }
+.chapter { padding-block: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--rule); }
+.chapter:first-child { border-top: 0; padding-top: 0; }
+.ch-n { display: flex; gap: 1.25rem; font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.ch-n span + span { color: var(--muted); }
+.ch-title { font-weight: 400; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.05; letter-spacing: -.02em; margin-top: .6rem; }
+.ch-story { margin-top: 1.25rem; max-width: 38em; }
+.indexed .ch-story { max-width: 42em; }
+.ch-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem 2rem; margin-top: 2rem; }
+.ch-item { padding-left: 1rem; border-left: 1px solid var(--rule); }
+.ch-item .org { display: block; }
+.ch-role { font-size: 1.2rem; line-height: 1.25; }
+.ch-item .meta { margin-top: .25rem; font-size: .8rem; }
+.ch-item .note { font-size: .95rem; margin-top: .4rem; }
+.ch-item.study .ch-role { font-style: italic; }
+
 /* ledgers (tools, education, contact) */
 .ledger { max-width: 34em; }
 .ledger .entry { display: grid; grid-template-columns: minmax(7.5rem, 10rem) 1fr; column-gap: 1.5rem; padding-block: 1rem 1.1rem; }
@@ -128,8 +178,8 @@ h1 em { font-style: italic; }
 .colophon { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding-block: 2rem 3rem; font-family: var(--sans); font-size: .8125rem; color: var(--muted); }
 
 @media (max-width: 36rem) {
-  .vars .prose { font-size: 1.2rem; line-height: 1.5; }
-  .vars .prose .lede { font-size: 1.75rem; line-height: 1.15; }
+  .hero-story { font-size: 1.2rem; line-height: 1.5; }
+  .hero-story .lede { font-size: 1.75rem; line-height: 1.15; }
   .ledger .entry { grid-template-columns: 1fr; row-gap: .25rem; }
   .when { padding-top: 0; }
   .masthead { flex-direction: column; gap: .75rem; }
@@ -147,14 +197,9 @@ h1 em { font-style: italic; }
   .indexed .hero { display: grid; grid-template-columns: minmax(0, 1fr) 39%; column-gap: clamp(2rem, 3.5vw, 3rem); }
   .indexed .hero > * { grid-column: 1; }
   .indexed .hero h1 { font-size: clamp(3.25rem, 7.4vw, 7rem); }
-  .indexed .hero .aud { margin-top: clamp(1.25rem, 2.5vw, 2rem); }
   .indexed .hero .prose { font-size: clamp(1rem, 1.35vw, 1.1875rem); }
   .indexed .hero .prose .lede { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
   .indexed .hero > .portrait { grid-column: 2; grid-row: 1 / span 4; width: 100%; height: 0; min-height: calc(100% - .9rem); margin: .4rem 0 0; object-fit: cover; object-position: 62% 100%; }
-  /* all three intros share one cell, so the photo and page keep their height when switching */
-  .indexed .vars { display: grid; }
-  .indexed .var { grid-area: 1 / 1; }
-  .indexed .var[hidden] { display: block; visibility: hidden; }
 }
 
 /* desktop: fixed section index carries the section labels */
@@ -173,3 +218,10 @@ h1 em { font-style: italic; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* story and grader text: keep a readable line length on the wide homepage column */
+.indexed .ch-story, .indexed #grader > .prose, .indexed .sec-intro { max-width: 40em; }
+.indexed .hero-story { max-width: 34em; }
+.ch-item .org, .ch-item.study .org { font-style: normal; }
+.ch-item .org a { text-decoration: none; }
+.ch-item .org a:hover { color: var(--accent); }

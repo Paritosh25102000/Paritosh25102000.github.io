@@ -10,7 +10,7 @@ import { site, contact, isPlaceholder } from '../data/site';
 
 interface Props { title?: string; description?: string; index?: boolean }
 const { title = site.title, description = site.description, index = false } = Astro.props;
-const sections = ['Projects', 'Experience', 'Tools', 'Writing', 'Education', 'Contact'];
+const sections = [['Grader', 'grader'], ['Story', 'story'], ['Projects', 'projects'], ['Writing', 'writing'], ['Tools', 'tools'], ['Contact', 'contact']];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
@@ -48,8 +48,8 @@ const year = new Date().getFullYear();
       <a class="wordmark" href={u('/')}>{site.name}</a>
       <nav aria-label="Primary">
         <ul>
+          <li class="m"><a href={u('/#story')}>Story</a></li>
           <li class="m"><a href={u('/#projects')}>Projects</a></li>
-          <li class="m"><a href={u('/#experience')}>Experience</a></li>
           <li class="m"><a href={u('/writing')} aria-current={onWriting ? 'page' : undefined}>Writing</a></li>
           <li class="m"><a href={u('/#contact')}>Contact</a></li>
           <li class="d"><a href={u(contact.resume)}>Resume</a></li>
@@ -59,7 +59,7 @@ const year = new Date().getFullYear();
     </header>
     {index && (
       <nav class="index" aria-label="Sections">
-        <ul>{sections.map((n) => <li><a href={u(`/#${n.toLowerCase()}`)}>{n}</a></li>)}</ul>
+        <ul>{sections.map(([n, id]) => <li><a href={u(`/#${id}`)}>{n}</a></li>)}</ul>
       </nav>
     )}
     <main id="main" tabindex="-1"><slot /></main>

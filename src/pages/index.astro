@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ref from '../components/Ref.astro';
-import { site, hero, projects, experience, tools, education, newsletter, contact } from '../data/site';
+import GraderDemo from '../components/GraderDemo.astro';
+import { site, hero, chapters, projects, tools, newsletter, contact } from '../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const md = (s: string) =>
   s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, h) => `<a href="${h.startsWith('/') ? base + h : h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${t}</a>`);
@@ -11,19 +12,53 @@ const md = (s: string) =>
     <p class="label">{site.location}</p>
     <h1 id="hero-title">hey, I’m Tosh</h1>
     <img class="portrait" src={`${base}/tosh.webp`} width="1000" height="1276" alt="Black-and-white portrait of Tosh in a leather jacket, holding a flower beside his head" fetchpriority="high" />
-    <div class="aud" role="group" aria-label="Intro for" hidden>
-      {hero.variants.map((v, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}</button>)}
+    <div class="prose hero-story">
+      <p class="lede">{hero.lede}</p>
+      {hero.story.map((p) => <p set:html={md(p)} />)}
+      <p class="hero-links"><a href={`${base}${contact.resume}`}>Resume</a><a href={`mailto:${contact.email}`}>Email me</a><a href="#story">Read the story</a></p>
     </div>
-    <div class="vars">
-      {hero.variants.map((v, i) => (
-        <div class="prose var" hidden={i > 0}><p class="lede">{v.lede}</p>{v.text.map((p) => <p set:html={md(p)} />)}</div>
+    <aside class="newsletter-strip" aria-label="Newsletter">
+      <p class="label">Writing</p>
+      <p set:html={md(hero.newsletter)} />
+    </aside>
+  </section>
+
+  <section id="grader" class="wrap section" aria-labelledby="grader-h">
+    <h2 id="grader-h" class="label sh">Try the grader</h2>
+    <div class="prose">
+      <p class="display">My best result was finding out my own grader was wrong.</p>
+      <p>I built a 50-question test for a RAG system that answers expert questions about power markets, running entirely on a laptop. On the first run, the grader marked 24 answers wrong. Before trusting that number, I read every one. Nine were actually right: the grader was too literal, or the source document rounded a figure two ways.</p>
+      <p>I fixed the four questions behind those errors and wrote down why each changed, so the fix couldn’t quietly tune the test to the models. Pick a starred question below and switch between the original and fixed grader to see what I caught. <a href={`${base}/rag-eval`}>Read the full write-up</a>.</p>
+    </div>
+    <GraderDemo />
+  </section>
+
+  <section id="story" class="wrap section" aria-labelledby="story-h">
+    <h2 id="story-h" class="label sh">The story so far</h2>
+    <ol class="chapters">
+      {chapters.map((c) => (
+        <li class="chapter">
+          <p class="ch-n"><span>Chapter {c.n}</span><span>{c.years}</span></p>
+          <h3 class="ch-title">{c.title}</h3>
+          <div class="prose ch-story">{c.story.map((p) => <p set:html={md(p)} />)}</div>
+          <ul class="ch-items">
+            {c.items.map((it) => (
+              <li class={`ch-item ${it.kind}`}>
+                <p class="ch-role"><span class="org">{it.url ? <Ref href={it.url} label={it.org} /> : it.org}</span> {it.role}</p>
+                <p class="meta">{it.when} · {it.place}</p>
+                {it.note && <p class="note" set:html={md(it.note)} />}
+              </li>
+            ))}
+          </ul>
+        </li>
       ))}
-    </div>
+    </ol>
   </section>
 
   <div id="work"></div>
   <section id="projects" class="wrap section" aria-labelledby="projects-h">
-    <h2 id="projects-h" class="label sh">Projects</h2>
+    <h2 id="projects-h" class="label sh">What I’ve built</h2>
+    <p class="display sec-intro">Each one pairs something that works with the evidence that it works.</p>
     <ol class="cards">
       {projects.map((p, i) => {
         const href = p.link ? (p.link.startsWith('/') ? base + p.link : p.link) : '';
@@ -48,31 +83,6 @@ const md = (s: string) =>
     </ol>
   </section>
 
-  <section id="experience" class="wrap section" aria-labelledby="exp-h">
-    <h2 id="exp-h" class="label sh">Experience</h2>
-    <ul class="entries">
-      {experience.map((e) => (
-        <li class="entry">
-          <p class="org">{e.url ? <Ref href={e.url} label={e.org} /> : e.org}</p>
-          <h3>{e.role}</h3>
-          <p class="meta">{e.when} · {e.place}</p>
-          <p class="note" set:html={md(e.note)} />
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section id="tools" class="wrap section" aria-labelledby="tools-h">
-    <h2 id="tools-h" class="label sh">Tools</h2>
-    <dl class="ledger">
-      {tools.map((t) => (
-        <div class="entry">
-          <dt class="when">{t.group}</dt>
-          <dd>{t.items.join(', ')}</dd>
-        </div>
-      ))}
-    </dl>
-  </section>
 
   <section id="writing" class="wrap section" aria-labelledby="w-h">
     <h2 id="w-h" class="label sh">Writing</h2>
@@ -88,19 +98,16 @@ const md = (s: string) =>
     </div>
   </section>
 
-  <section id="education" class="wrap section" aria-labelledby="edu-h">
-    <h2 id="edu-h" class="label sh">Education</h2>
-    <ul class="ledger">
-      {education.map((e) => (
-        <li class="entry">
-          <p class="when">{e.when}</p>
-          <div>
-            <h3>{e.degree}</h3>
-            <p class="org">{e.url ? <Ref href={e.url} label={e.school} /> : e.school}</p>
-          </div>
-        </li>
+  <section id="tools" class="wrap section" aria-labelledby="tools-h">
+    <h2 id="tools-h" class="label sh">Tools</h2>
+    <dl class="ledger">
+      {tools.map((t) => (
+        <div class="entry">
+          <dt class="when">{t.group}</dt>
+          <dd>{t.items.join(', ')}</dd>
+        </div>
       ))}
-    </ul>
+    </dl>
   </section>
 
   <section id="contact" class="wrap section" aria-labelledby="c-h">
@@ -114,24 +121,6 @@ const md = (s: string) =>
 </Base>
 
 <script>
-  const g = document.querySelector<HTMLElement>('.aud');
-  if (g) {
-    const btns = [...g.querySelectorAll('button')];
-    const vars = [...document.querySelectorAll<HTMLElement>('.var')];
-    const box = document.querySelector<HTMLElement>('.vars')!;
-    g.hidden = false;
-    btns.forEach((b, i) =>
-      b.addEventListener('click', () => {
-        if (b.ariaPressed === 'true') return;
-        btns.forEach((x) => (x.ariaPressed = String(x === b)));
-        box.style.opacity = '0';
-        setTimeout(() => {
-          vars.forEach((v, j) => (v.hidden = j !== i));
-          box.style.opacity = '1';
-        }, 150);
-      }),
-    );
-  }
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.index a')];
   const io = new IntersectionObserver(
     (es) =>
