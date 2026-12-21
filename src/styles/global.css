@@ -143,7 +143,7 @@ h1 em { font-style: italic; }
 .ch-title { font-weight: 400; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.05; letter-spacing: -.02em; margin-top: .6rem; }
 .ch-story { margin-top: 1.25rem; max-width: 38em; }
 .indexed .ch-story { max-width: 42em; }
-.ch-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem 2rem; margin-top: 2rem; }
+.ch-items { display: grid; grid-template-columns: 1fr; gap: 1.6rem; margin-top: 2rem; max-width: 40em; }
 .ch-item { padding-left: 1rem; border-left: 1px solid var(--rule); }
 .ch-item .org { display: block; }
 .ch-role { font-size: 1.2rem; line-height: 1.25; }
