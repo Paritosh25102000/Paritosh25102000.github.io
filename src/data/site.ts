@@ -8,9 +8,9 @@ export const isPlaceholder = (v: string) => v.trim().startsWith('[');
 export const site = {
   name: 'Paritosh Raikar',
   location: 'Boston, MA',
-  title: 'Paritosh Raikar · Applied AI',
+  title: 'Paritosh Raikar · AI, and the evals that show when it’s wrong',
   description:
-    'Paritosh Raikar works on one question: when can people trust what data and AI tell them? Based in Boston, finishing an MS in Business Analytics at Babson College, and writing Unsupervised, a bi-weekly newsletter on practical AI.',
+    'Hey, I’m Tosh. I build AI tools on real data and the evals that show when they’re wrong. Try the grader that caught my own mistakes, then read the story.',
   ogImage: '/og.png',
 };
 
