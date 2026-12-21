@@ -24,7 +24,7 @@ export const contact = {
 export const hero = {
   lede: 'AI should earn its keep.',
   story: [
-    'I started in statistics, and my first job was checking healthcare claims data before anyone used it. The tools have changed since, from spreadsheets to models to AI agents. The question hasn’t: is this worth acting on? I don’t have it figured out. Right now I’m learning it through evals, the tests that show when AI is wrong.',
+    'I started in statistics, and my first corporate rodeo was checking healthcare claims data before anyone used it. The tools have changed since, from spreadsheets to models to AI agents. The question hasn’t: is this worth acting on? I don’t have it figured out. Right now I’m learning it through evals, the tests that show when AI is wrong.',
     'I’m in Boston, finishing an MS in Business Analytics at [Babson College](https://www.babson.edu/). I’m looking for a forward-deployed role: sit with a team, learn how the work actually gets done, build the AI they need, and make sure it holds up.',
   ],
   newsletter: 'I also write [Unsupervised](/writing), a bi-weekly newsletter of interviews with people building AI. Ten editions so far, read by about 2,600 subscribers.',
@@ -39,7 +39,7 @@ export const chapters: Chapter[] = [
     years: '2018 – 2023',
     title: 'Get the data right',
     story: [
-      'I came to data through statistics: a bachelor’s at Fergusson College in Pune, then a master’s in data science at Christ University in Bengaluru. My first job, an internship at IHX, was rebuilding a healthcare claims pipeline. It ran 20% faster afterwards, and the checks I added caught 40+ defects before anyone used the data.',
+      'I came to data through statistics: a bachelor’s at Fergusson College in Pune, then a master’s in data science at Christ University in Bengaluru. At IHX I rebuilt a healthcare claims pipeline. It ran 20% faster afterwards, and the checks I added caught 40+ defects before anyone used the data.',
       'It taught me something I still lean on: a number is only as good as the last time someone checked it.',
     ],
     items: [
