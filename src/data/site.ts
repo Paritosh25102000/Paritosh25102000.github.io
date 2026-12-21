@@ -22,7 +22,7 @@ export const contact = {
 
 // Inline links: [text](href). Root-relative hrefs get the site base prepended at render time.
 export const hero = {
-  lede: 'AI should earn its keep. I build the tests that show whether it does.',
+  lede: 'AI should earn its keep.',
   story: [
     'I started in statistics, and my first job was checking healthcare claims data before anyone used it. The tools have changed since, from spreadsheets to models to AI agents. The question hasn’t: is this worth acting on? I don’t have it figured out. Right now I’m learning it through evals, the tests that show when AI is wrong.',
     'I’m in Boston, finishing an MS in Business Analytics at [Babson College](https://www.babson.edu/). I’m looking for a forward-deployed role: sit with a team, learn how the work actually gets done, build the AI they need, and make sure it holds up.',
