@@ -26,8 +26,8 @@ const md = (s: string) =>
   <section id="grader" class="wrap section" aria-labelledby="grader-h">
     <h2 id="grader-h" class="label sh">Try the grader</h2>
     <div class="prose">
-      <p class="display">The most useful thing I’ve learned: check the grader first.</p>
-      <p>I built a 50-question test for a RAG system that answers expert questions about power markets, running entirely on a laptop. On the first run, the grader marked 24 answers wrong. Before trusting that number, I read every one, and nine were actually right. My own grader was too literal, or the source document rounded a figure two ways. It was humbling, and it changed how I build evals: I read the answers behind a score before I believe it.</p>
+      <p class="display">Check the grader before you trust the score.</p>
+      <p>I built a 50-question test for a RAG system that answers expert questions about power markets, running entirely on a laptop. On the first run, the grader marked 24 answers wrong. Before trusting that number, I read every one, and nine were actually right. My own grader was too literal, or the source document rounded a figure two ways. It was humbling, and it’s still the most useful thing I’ve learned: read the answers behind a score before you believe it.</p>
       <p>I fixed the four questions behind those errors and wrote down why each changed, so the fix couldn’t quietly tune the test to the models. Pick a starred question below and switch between the original and fixed grader to see what I missed the first time. <a href={`${base}/rag-eval`}>Read the full write-up</a>.</p>
     </div>
     <GraderDemo />
@@ -58,7 +58,7 @@ const md = (s: string) =>
   <div id="work"></div>
   <section id="projects" class="wrap section" aria-labelledby="projects-h">
     <h2 id="projects-h" class="label sh">What I’ve built</h2>
-    <p class="display sec-intro">Each one is something I built, plus my best attempt at testing whether it works.</p>
+    <p class="display sec-intro">Built, then tested. Here’s what held up and what didn’t.</p>
     <ol class="cards">
       {projects.map((p, i) => {
         const href = p.link ? (p.link.startsWith('/') ? base + p.link : p.link) : '';

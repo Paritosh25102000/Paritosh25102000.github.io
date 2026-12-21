@@ -8,7 +8,7 @@ export const isPlaceholder = (v: string) => v.trim().startsWith('[');
 export const site = {
   name: 'Paritosh Raikar',
   location: 'Boston, MA',
-  title: 'Paritosh Raikar · AI, and the evals that show when it’s wrong',
+  title: 'Paritosh Raikar · AI should earn its keep',
   description:
     'Hey, I’m Tosh. I build AI tools on real data and the evals that show when they’re wrong. Try the grader that caught my own mistakes, then read the story.',
   ogImage: '/og.png',
@@ -22,10 +22,10 @@ export const contact = {
 
 // Inline links: [text](href). Root-relative hrefs get the site base prepended at render time.
 export const hero = {
-  lede: 'The question I keep working on: when can people trust what data and AI tell them?',
+  lede: 'AI should earn its keep. I build the tests that show whether it does.',
   story: [
-    'I started in statistics, and my first job was checking healthcare claims data before anyone used it. The tools have changed since, from spreadsheets to models to AI agents, but I keep coming back to the same question. I don’t have it figured out. Right now I’m learning it through evals, the tests that show when AI is wrong.',
-    'I’m in Boston, finishing an MS in Business Analytics at [Babson College](https://www.babson.edu/). I’m looking for a forward-deployed role: sitting with a team, learning how their work actually gets done, building the AI they need, and testing whether it holds up.',
+    'I started in statistics, and my first job was checking healthcare claims data before anyone used it. The tools have changed since, from spreadsheets to models to AI agents. The question hasn’t: is this worth acting on? I don’t have it figured out. Right now I’m learning it through evals, the tests that show when AI is wrong.',
+    'I’m in Boston, finishing an MS in Business Analytics at [Babson College](https://www.babson.edu/). I’m looking for a forward-deployed role: sit with a team, learn how the work actually gets done, build the AI they need, and make sure it holds up.',
   ],
   newsletter: 'I also write [Unsupervised](/writing), a bi-weekly newsletter of interviews with people building AI. Ten editions so far, read by about 2,600 subscribers.',
 };
@@ -40,7 +40,7 @@ export const chapters: Chapter[] = [
     title: 'Get the data right',
     story: [
       'I came to data through statistics: a bachelor’s at Fergusson College in Pune, then a master’s in data science at Christ University in Bengaluru. My first job, an internship at IHX, was rebuilding a healthcare claims pipeline. It ran 20% faster afterwards, and the checks I added caught 40+ defects before anyone used the data.',
-      'It taught me something I still lean on: a number is only useful once someone has checked it.',
+      'It taught me something I still lean on: a number is only as good as the last time someone checked it.',
     ],
     items: [
       { kind: 'job', org: 'IHX', url: 'https://www.ihx.in/', role: 'Intern Data Scientist', when: 'Jan 2023 - May 2023', place: 'Bengaluru, India', note: 'Rebuilt a healthcare claims pipeline: 20% faster, 40+ data defects caught.' },
@@ -53,7 +53,7 @@ export const chapters: Chapter[] = [
     years: '2023 – 2025',
     title: 'Make it change a decision',
     story: [
-      'The next lesson was that correct data isn’t enough: it has to change what someone does. In the founder’s office at Maker’s Nest, a voice prosthesis startup, I wrote the research behind product decisions and the funnel analysis behind a 34% lift in customer engagement. At SpicyRocket I built market sizing and self-service tools for European companies entering India, and learned to build for people who would use them without me in the room.',
+      'Next lesson: being right isn’t enough. The work has to change what someone does. In the founder’s office at Maker’s Nest, a voice prosthesis startup, I wrote the research behind product decisions and the funnel analysis behind a 34% lift in customer engagement. At SpicyRocket I built market sizing and self-service tools for European companies entering India, and learned to build for people who would use them without me in the room.',
       'In 2025 I started Aluminati to test an idea before building it: do students want honest advice from alumni? We published 16 alumni stories first. The project later grew into Unsupervised, my newsletter on AI.',
     ],
     items: [
@@ -65,9 +65,9 @@ export const chapters: Chapter[] = [
   {
     n: '03',
     years: '2025 – now',
-    title: 'Make the AI prove itself',
+    title: 'Make the AI earn its keep',
     story: [
-      'In 2025 I moved to Boston for a master’s in business analytics at Babson, just as AI was arriving in the kind of work I’d done. The question came with me and got harder: if people are going to act on what AI says, how do we know when it’s right?',
+      'In 2025 I moved to Boston for a master’s in business analytics at Babson, just as AI was arriving in the kind of work I’d done. The question came with me and got harder. If people are going to act on what AI says, someone has to check it.',
       'At Babson’s Metropoulos Institute I benchmarked 15+ agents and put MCP on Microsoft Copilot, lifting retrieval accuracy on policy questions by 34%. At Technology Innovation Studio I reviewed the data and architecture behind 8+ AI products for 6 investment decisions. At Resurety I run a three-agent content workflow whose compliance agent saves 22 hours a week. In my own projects I’m working on the testing side: each tool comes with an eval, and the evals keep showing me where I was wrong.',
     ],
     items: [
