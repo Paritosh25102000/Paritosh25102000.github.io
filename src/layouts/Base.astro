@@ -10,7 +10,7 @@ import { site, contact, isPlaceholder } from '../data/site';
 
 interface Props { title?: string; description?: string; index?: boolean }
 const { title = site.title, description = site.description, index = false } = Astro.props;
-const sections = [['Grader', 'grader'], ['Story', 'story'], ['Projects', 'projects'], ['Writing', 'writing'], ['Tools', 'tools'], ['Contact', 'contact']];
+const sections = [['Grader', 'grader'], ['Story', 'story'], ['Projects', 'projects'], ['Newsletter', 'writing'], ['Tools', 'tools'], ['Contact', 'contact']];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = (p: string) => `${base}${p}`;
@@ -55,7 +55,7 @@ const year = new Date().getFullYear();
         <ul>
           <li class="m"><a href={u('/#story')}>Story</a></li>
           <li class="m"><a href={u('/#projects')}>Projects</a></li>
-          <li class="m"><a href={u('/writing')} aria-current={onWriting ? 'page' : undefined}>Writing</a></li>
+          <li class="m"><a href={u('/writing')} aria-current={onWriting ? 'page' : undefined}>Newsletter</a></li>
           <li class="m"><a href={u('/#contact')}>Contact</a></li>
           <li class="d"><a href={u(contact.resume)}>Resume</a></li>
           <li class="d"><a href={`mailto:${contact.email}`}>{contact.email}</a></li>

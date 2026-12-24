@@ -27,7 +27,7 @@ export const hero = {
     'I started in statistics, and my first corporate rodeo was checking healthcare claims data before anyone used it. The tools have changed since, from spreadsheets to models to AI agents. The question hasn’t: is this worth acting on? I don’t have it figured out. Right now I’m learning it through evals, the tests that show when AI is wrong.',
     'I’m in Boston, finishing an MS in Business Analytics at [Babson College](https://www.babson.edu/). I’m looking for a forward-deployed role: sit with a team, learn how the work actually gets done, build the AI they need, and make sure it holds up.',
   ],
-  newsletter: 'I also write [Unsupervised](/writing), a bi-weekly newsletter of interviews with people building AI. Ten editions so far, read by about 2,600 subscribers.',
+  newsletter: 'I also write [Unsupervised](/writing), a bi-weekly newsletter of interviews with people building AI. Twelve editions so far, read by about 2,600 subscribers.',
 };
 
 export type StoryItem = { kind: 'job' | 'study'; org: string; url?: string; role: string; when: string; place: string; note?: string };
@@ -57,7 +57,7 @@ export const chapters: Chapter[] = [
       'In 2025 I started Aluminati to test an idea before building it: do students want honest advice from alumni? We published 16 alumni stories first. The project later grew into Unsupervised, my newsletter on AI.',
     ],
     items: [
-      { kind: 'job', org: 'Aluminati', url: 'https://paritosh25102000.github.io/aluminati-site/', role: 'Founder', when: 'Apr 2025 - Present', place: 'Mumbai, India', note: 'Published 16 alumni college stories, then launched [Unsupervised](https://www.linkedin.com/newsletters/unsupervised-7388584880336560129/) in October 2025: 10 editions, 2,600 subscribers.' },
+      { kind: 'job', org: 'Aluminati', url: 'https://paritosh25102000.github.io/aluminati-site/', role: 'Founder', when: 'Apr 2025 - Present', place: 'Mumbai, India', note: 'Published 16 alumni college stories, then launched [Unsupervised](https://www.linkedin.com/newsletters/unsupervised-7388584880336560129/) in October 2025: 12 editions, 2,600 subscribers.' },
       { kind: 'job', org: 'SpicyRocket', url: 'https://www.linkedin.com/company/spicyrocketventure/home/', role: 'Consultant', when: 'Jun 2024 - Aug 2025', place: 'Pune, India', note: 'India-entry market sizing for European clients, contributing to one client’s 18% share of its target market; 8+ models and self-service tools.' },
       { kind: 'job', org: 'Maker’s Nest', url: 'https://www.makersnests.com/', role: 'Founder’s Office Associate', when: 'Jun 2023 - May 2024', place: 'Bengaluru, India', note: '12+ research reports that shaped 7+ product decisions; customer engagement up 34% in 8 months.' },
     ],
@@ -225,7 +225,7 @@ export const newsletter = {
   platform: 'LinkedIn newsletter',
   tagline: 'decoding tomorrow’s AI, an aluminati initiative',
   description:
-    'A bi-weekly newsletter on practical AI, built on interviews with AI founders and leaders. Ten editions so far, read by about 2,600 subscribers.',
+    'A bi-weekly newsletter on practical AI, built on interviews with AI founders and leaders. Twelve editions so far, read by about 2,600 subscribers.',
   subscribers: '~2,600',
   editionCount: 10,
   link: 'https://www.linkedin.com/newsletters/unsupervised-7388584880336560129/',
@@ -233,6 +233,10 @@ export const newsletter = {
 
 export type Edition = { n: number; title: string; guest: string; date: string; link: string };
 export const editions: Edition[] = [
+  { n: 12, title: "Wilbert Kragten: One Brand for Humans and AI", guest: "Wilbert Kragten", date: "24 Dec 2026", link: "https://www.linkedin.com/pulse/wilbert-kragten-one-brand-humans-ai-paritosh-raikar-uzujc" },
+  { n: 11, title: "Kamran Tavangar: AI is the new spreadsheet", guest: "Kamran Tavangar", date: "21 Dec 2026", link: "https://www.linkedin.com/pulse/kamran-tavangar-ai-new-spreadsheet-paritosh-raikar-newbc" },
+  { n: 10, title: "Sophia Kambanis: manufacturing innovation, one startup at a time", guest: "Sophia Kambanis", date: "7 Dec 2026", link: "https://www.linkedin.com/pulse/sophia-kambanis-manufacturing-innovation-one-startup-time-raikar-7ddfc" },
+  { n: 9, title: "Bryan Burrows: Clinical AI on a Short Leash", guest: "Bryan Burrows", date: "3 Dec 2026", link: "https://www.linkedin.com/pulse/bryan-burrows-clinical-ai-short-leash-paritosh-raikar-fy9he" },
   { n: 8, title: "Raza Shaikh: AI On Boards & Beyond Wrappers", guest: "Raza Shaikh", date: "11 Nov 2026", link: "https://www.linkedin.com/pulse/raza-shaikh-ai-boards-beyond-wrappers-paritosh-raikar-vgclc" },
   { n: 7, title: "Surgical Oncologist Dr. Vishal Rao: Empowering AI with a scalpel of Disruptive Innovation", guest: "Dr. Vishal Rao", date: "17 Sep 2026", link: "https://www.linkedin.com/pulse/surgical-oncologist-dr-vishal-rao-empowering-ai-scalpel-raikar-higgc" },
   { n: 6, title: "Nirmal Jingar: Building Trust Comes Before Building AI", guest: "Nirmal Jingar", date: "28 Jul 2026", link: "https://www.linkedin.com/pulse/nirmal-jingar-building-trust-comes-before-ai-paritosh-raikar-y887c" },

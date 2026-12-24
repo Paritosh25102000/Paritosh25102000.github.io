@@ -18,7 +18,7 @@ const md = (s: string) =>
       <p class="hero-links"><a href={`${base}${contact.resume}`}>Resume</a><a href={`mailto:${contact.email}`}>Email me</a><a href="#story">Read the story</a></p>
     </div>
     <aside class="newsletter-strip" aria-label="Newsletter">
-      <p class="label">Writing</p>
+      <p class="label">Newsletter</p>
       <p set:html={md(hero.newsletter)} />
     </aside>
   </section>
@@ -85,7 +85,7 @@ const md = (s: string) =>
 
 
   <section id="writing" class="wrap section" aria-labelledby="w-h">
-    <h2 id="w-h" class="label sh">Writing</h2>
+    <h2 id="w-h" class="label sh">Newsletter</h2>
     <div class="prose">
       <p class="display"><em>{newsletter.name}</em></p>
       <p class="meta">{newsletter.platform} · {newsletter.tagline}</p>
